@@ -1,4 +1,4 @@
-# CS-370 OEL — Autonomous Delivery Agent under Uncertainty and Competition
+# CS-370 Project/OEL — Autonomous Delivery Agent under Uncertainty and Competition
 
 **CS-370 Artificial Intelligence, Open Ended Lab (Fall 2026)**
 **Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)**
