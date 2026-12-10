@@ -1,0 +1,13 @@
+# CS-370 OEL - Autonomous Delivery Agent
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Python >= 3.10 (developed on 3.14).  The LLM runs locally through Ollama (no API key):
+#   ollama pull qwen3.5:9b   &&   ollama pull qwen3.5:4b
+numpy>=2.0
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+streamlit>=1.35
+python-docx>=1.1
+tabulate>=0.9
+# optional: renders report pages to PNG for checking
+pymupdf>=1.24
