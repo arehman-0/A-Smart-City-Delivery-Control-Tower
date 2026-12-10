@@ -1,0 +1,8 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Part E: search algorithms over 30 seeded scenarios (mean ± 95% CI)
+algorithm,cost,gap %,optimal %,nodes expanded,peak stored,runtime ms
+BFS,486.4 ± 44.3,12.82 ± 1.70,0.0,85097 ± 23413,86742 ± 23813,280.1 ± 78.6
+UCS,432.9 ± 41.2,0.00 ± 0.00,100.0,88195 ± 24201,91803 ± 25079,507.8 ± 149.3
+Greedy (h_TDM),562.4 ± 79.9,27.60 ± 8.26,0.0,542 ± 169,975 ± 234,5.1 ± 1.4
+A* (h_TDM),432.9 ± 41.2,0.00 ± 0.00,100.0,2329 ± 1069,3386 ± 1336,26.0 ± 11.9
+WA* w=2 (h_TDM),448.5 ± 44.4,3.41 ± 1.39,20.0,1311 ± 669,1589 ± 597,12.5 ± 5.9

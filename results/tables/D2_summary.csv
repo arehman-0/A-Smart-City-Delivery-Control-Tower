@@ -1,0 +1,8 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Part D: LLM dispatcher vs direct planner (success with 95% Wilson CI)
+agent,success,succ_n,mean_tool_calls,cost_gap_%,wrong_tool,invented_args,ignored_constr,mean_s
+LLM qwen3.5:9b (validated),"95.8% [79.8, 99.3]",23/24,2.42,0.0,0,2,1,31.6
+LLM qwen3.5:9b (naive),"95.8% [79.8, 99.3]",23/24,2.42,0.0,0,2,1,32.4
+LLM qwen3.5:4b (validated),"91.7% [74.2, 97.7]",22/24,2.08,0.0,0,3,0,17.0
+LLM qwen3.5:4b (naive),"91.7% [74.2, 97.7]",22/24,2.17,0.0,0,3,0,17.0
+Direct planner (ground-truth args),"100.0% [86.2, 100.0]",24/24,1.12,0.0,0,0,0,0.0

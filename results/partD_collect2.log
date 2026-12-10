@@ -1,0 +1,12 @@
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 21  success=True  calls=2   43.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 22  success=True  calls=1   40.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 23  success=True  calls=1   22.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 24  success=True  calls=3   24.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 21  success=True  calls=1   17.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 22  success=False  calls=2   33.5s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 23  success=True  calls=1   17.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 24  success=True  calls=4   42.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 21  success=True  calls=3   38.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 22  success=False  calls=3   21.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 23  success=True  calls=2   15.1s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 24  success=True  calls=3   16.1s

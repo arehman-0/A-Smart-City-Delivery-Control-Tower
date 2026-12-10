@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+agent & success & succ\_n & mean\_tool\_calls & cost\_gap\_\% & wrong\_tool & invented\_args & ignored\_constr & mean\_s \\
+\midrule
+LLM qwen3.5:9b (validated) & 95.8\% [79.8, 99.3] & 23/24 & 2.420 & 0 & 0 & 2 & 1 & 31.600 \\
+LLM qwen3.5:9b (naive) & 95.8\% [79.8, 99.3] & 23/24 & 2.420 & 0 & 0 & 2 & 1 & 32.400 \\
+LLM qwen3.5:4b (validated) & 91.7\% [74.2, 97.7] & 22/24 & 2.080 & 0 & 0 & 3 & 0 & 17 \\
+LLM qwen3.5:4b (naive) & 91.7\% [74.2, 97.7] & 22/24 & 2.170 & 0 & 0 & 3 & 0 & 17 \\
+Direct planner (ground-truth args) & 100.0\% [86.2, 100.0] & 24/24 & 1.120 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}

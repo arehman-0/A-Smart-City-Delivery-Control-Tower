@@ -1,0 +1,456 @@
+====================================================================================================
+CS-370 OEL - Autonomous Delivery Agent under Uncertainty and Competition
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+{
+ "instance_id": "d30f67fa",
+ "grid_size": 38,
+ "terrain_cost": {
+  "road": 3,
+  "grass": 5,
+  "mud": 7,
+  "ford": 9
+ },
+ "start_depot": [
+  25,
+  0
+ ],
+ "stops": {
+  "1": [
+   22,
+   13
+  ],
+  "2": [
+   20,
+   29
+  ],
+  "3": [
+   10,
+   6
+  ],
+  "4": [
+   12,
+   33
+  ],
+  "5": [
+   28,
+   6
+  ],
+  "6": [
+   28,
+   12
+  ]
+ },
+ "adversary": "chaser",
+ "rival_depth": 3,
+ "slip_probability": 0.16,
+ "capacity": 3,
+ "twists": {
+  "teleport_tunnels": true,
+  "one_way_streets": true,
+  "van_capacity (ours)": true
+ },
+ "tunnels": [
+  [
+   [
+    12,
+    36
+   ],
+   [
+    4,
+    19
+   ]
+  ],
+  [
+   [
+    1,
+    3
+   ],
+   [
+    36,
+    33
+   ]
+  ],
+  [
+   [
+    9,
+    12
+   ],
+   [
+    27,
+    23
+   ]
+  ]
+ ],
+ "tunnel_cost": 4.0,
+ "n_oneway_cells": 84,
+ "free_cells": 1151
+}
+
+====================================================================================================
+PART A - World model and agent formalisation
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+[figure] C:\7th semester\AI\oel\results\figures\A_instance_map.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[A1_vectorised_benchmark] Part A: cost map and legal-move masks, vectorised NumPy vs pure-Python loops (median)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+   grid  cells  loop ms  NumPy ms  speed-up  legal loop ms  legal NumPy ms  legal speed-up
+  38x38   1444    0.409     0.038    10.664          6.365           0.321          19.830
+  76x76   5776    0.963     0.036    26.488         20.803           0.317          65.687
+152x152  23104    3.852     0.102    37.783         81.964           0.486         168.823
+304x304  92416   21.673     0.357    60.759        390.141           1.207         323.312
+608x608 369664   76.624     4.135    18.531       1450.203           3.888         373.028
+
+[figure] C:\7th semester\AI\oel\results\figures\A_vectorised_speedup.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[A2_peas] Part A: PEAS description of our delivery agent
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+       PEAS                                                                                                                                                                                                                                                          Description
+Performance                                                                            Deliver all 6 parcels; minimise total travel cost (road 3, grass 5, mud 7, ford 9; teleport 4); never be caught by the chaser; obey one-way streets; respect van capacity 3; few replans.
+Environment 38x38 grid city (1151 free cells, obstacle density 0.198), depot (25, 0), stops [(22, 13), (20, 29), (10, 6), (12, 33), (28, 6), (28, 12)]; 3 teleport tunnel pairs, 84 one-way cells in 12 street segments; a chaser rival (search depth 3); slip probability 0.16.
+  Actuators                                                                                                             Move N/S/E/W (legal only along one-way arrows), TELEPORT at a tunnel mouth, WAIT; deliver parcel (automatic at a stop), reload (automatic at the depot).
+    Sensors                                                                                                          GPS cell, parcels on board / delivered, rival position, terrain + one-way map, tunnel map, odometer (cost so far), slip detector (actual vs intended cell).
+
+
+[A3_environment] Part A: environment classification
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+     Property           Our environment                                                                                                                     Justification (twists)
+   Observable                     Fully                      The van sees the whole map, the one-way arrows, the tunnel pairs and the rival's cell (fog is not one of our twists).
+Deterministic                Stochastic   Moves slip sideways with p = 0.16; the rival's moves are not known in advance. Teleports and one-way rules themselves are deterministic.
+     Episodic                Sequential Every move changes position, load and the rival's distance; a wrong turn into a one-way street or a missed reload costs many future steps.
+       Static                   Dynamic                                   The chaser moves every turn while the van deliberates; the world state changes independently of the van.
+     Discrete                  Discrete                             Finite cells (38x38), finite actions (4 moves + teleport + wait), integer loads 0..3 and a 2^6 delivered-mask.
+       Agents Multi-agent (competitive)                                                                 The chaser is an adversary with opposite goals -> zero-sum game in Part C.
+        Known                     Known                 Terrain costs, tunnel pairs and one-way rules are given by the instance; only slips and the rival's choices are uncertain.
+
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] Agent type: Utility-based (with a goal-based planner inside). A goal test alone ('all parcels delivered') cannot rank a cheap route against an expensive one, nor trade travel cost against the risk of capture; we need a utility: -cost for planning (A*) and the evaluation function E(s) for the game against the chaser.  A simple reflex agent fails because (1) the right action depends on history it does not keep (which parcels are delivered, current load) - the same cell needs different actions; (2) one-way streets create directed dead ends, so a 'move towards the nearest stop' rule loops forever; (3) tunnels make the best first move point AWAY from the goal; (4) the capacity twist requires a planned return to the depot; (5) after a slip it cannot reason about the new state.
+
+[A4_reflex_vs_planner] Part A: why a simple reflex agent fails (loops at one-way / dead ends)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                           agent  scenarios  completed  success %  median max visits to one cell
+simple reflex (greedy Manhattan)         31          3        9.7                          279.0
+      utility-based (A* + h_TDM)         31         31      100.0                            2.0
+
+
+====================================================================================================
+PART B - Route planning
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+
+[B1_algorithms] Part B: all six from-scratch algorithms on our instance
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                    problem      algorithm  found      status  cost  steps  expanded  peak_stored  peak_KB  runtime_ms
+   full tour (6 stops, C=3)            BFS   True          ok 497.0    100    124498       127686  23105.8     1442.01
+   full tour (6 stops, C=3)            UCS   True          ok 473.0    102    138766       146438  38014.9     3845.09
+   full tour (6 stops, C=3) Greedy (h_TDM)   True          ok 549.0    110       158          434     24.1        6.92
+   full tour (6 stops, C=3)     A* (h_TDM)   True          ok 473.0    102       557         1053    200.5       27.92
+   full tour (6 stops, C=3)     DLS (l=40)  False node_budget   NaN      0    200001          240     12.6     1525.40
+   full tour (6 stops, C=3)            IDS  False node_budget   NaN      0    300001          102      8.8     2590.37
+single leg: depot -> stop 5            BFS   True          ok  49.0      9        52           64     13.5        0.69
+single leg: depot -> stop 5            UCS   True          ok  45.0      9        64           94     12.7        0.77
+single leg: depot -> stop 5     DLS (l=12)   True          ok  57.0     11       406           72      3.4        3.40
+single leg: depot -> stop 5            IDS   True          ok  49.0      9       793           54      4.4        5.01
+single leg: depot -> stop 5 Greedy (h_TDM)   True          ok  47.0      9         9           29      2.6        0.38
+single leg: depot -> stop 5     A* (h_TDM)   True          ok  45.0      9         9           33      3.3        0.41
+
+[figure] C:\7th semester\AI\oel\results\figures\B_optimal_route.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[B2a_heuristics_instance] Part B: A* with each heuristic on our instance
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                     heuristic  h(start)  cost  expanded  peak_stored  peak_KB  runtime_ms
+                     h=0 (UCS)       0.0 473.0    138766       146438  43270.5      6394.3
+Manhattan x c_min (baseline 1)      27.0 473.0    111383       118003  39578.5      6341.3
+ Farthest stop LB (baseline 2)     128.0 473.0     83603        90684  28125.5      4857.3
+        Tunnel-aware Manhattan      27.0 473.0    112356       120689  39869.2      6409.4
+                  h_TDM (ours)     367.0 473.0       557         1053    201.3        28.6
+
+
+[B2b_heuristics_scenarios] Part B: heuristics over 30 seeded scenarios (mean ± 95% CI)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                     heuristic nodes expanded    runtime ms   peak stored         cost  optimal %  speed-up vs UCS
+                     h=0 (UCS)  95326 ± 24682 727.8 ± 204.1 99335 ± 25676 491.9 ± 39.6      100.0              1.0
+Manhattan x c_min (baseline 1)  75712 ± 20136 799.2 ± 226.5 79639 ± 21181 492.1 ± 39.5       96.7              1.3
+ Farthest stop LB (baseline 2)  59568 ± 15519 638.3 ± 179.8 64543 ± 16751 491.9 ± 39.6      100.0              1.6
+        Tunnel-aware Manhattan  76660 ± 20249 822.0 ± 233.4 81680 ± 21510 491.9 ± 39.6      100.0              1.2
+                  h_TDM (ours)    3367 ± 1490   37.7 ± 16.9   4625 ± 1829 491.9 ± 39.6      100.0             28.3
+
+[figure] C:\7th semester\AI\oel\results\figures\B_heuristic_nodes.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] B3: exact h* computed for 223,992 reachable states and 679,278 edges
+
+[B3_admissibility_consistency] Part B: exact admissibility (h <= h* on ALL reachable states) and consistency on ALL edges
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                             heuristic  states  overestimates  overestimate %  max overestimate admissible  mean h/h*  edges  consistency viol. consistent
+        Manhattan x c_min (baseline 1)  223992            461           0.206              95.0         NO      0.163 679278                550         NO
+                Tunnel-aware Manhattan  223992              0           0.000               0.0        yes      0.149 679278                  0        yes
+         Farthest stop LB (baseline 2)  223992              0           0.000               0.0        yes      0.291 679278                  0        yes
+                          h_TDM (ours)  223992              0           0.000               0.0        yes      0.932 679278                  0        yes
+                      h_TDM - MST term  223992              0           0.000               0.0        yes      0.272 679278                  0        yes
+           h_TDM - depot/capacity term  223992              0           0.000               0.0        yes      0.755 679278                  0        yes
+        h_TDM - exact oracle (LB maps)  223992              0           0.000               0.0        yes      0.571 679278                  0        yes
+              h_TDM - tunnel awareness  223992            558           0.249              95.0         NO      0.604 679278                563         NO
+Sum of oracle distances (inadmissible)  223992          89570          39.988             495.0         NO      0.958 679278             210316         NO
+
+
+[B4a_inadmissible_instance] Part B: inadmissible but faster variants on our instance (optimal = 473)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                  variant  cost  gap %  expanded  runtime_ms  node saving %       order
+          A* (h_TDM, w=1) 473.0   0.00       557        8.47            0.0 5-6-1-3-2-4
+               WA* w=1.25 473.0   0.00       354        6.29           36.4 5-6-1-3-2-4
+                WA* w=1.5 473.0   0.00       252        4.50           54.8 5-6-1-3-2-4
+                  WA* w=2 477.0   0.85       211        2.19           62.1 5-6-1-3-2-4
+                  WA* w=3 495.0   4.65       197        2.01           64.6 6-1-5-3-2-4
+                  WA* w=5 495.0   4.65       192        1.95           65.5 6-1-5-3-2-4
+A* + h_sum (inadmissible) 505.0   6.77     62502      542.66       -11121.2 5-6-1-3-2-4
+           Greedy (h_TDM) 549.0  16.07       158        2.13           71.6 6-1-5-3-2-4
+
+
+[B4b_inadmissible_scenarios] Part B: optimality gap of inadmissible variants over 30 scenarios
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                  variant gap % (mean ± CI)  max gap % worse plans expanded (mean ± CI)
+          A* (h_TDM, w=1)       0.00 ± 0.00       0.00        0/30          3367 ± 1490
+               WA* w=1.25       0.72 ± 0.52       6.27       12/30          2571 ± 1205
+                WA* w=1.5       1.94 ± 1.01       9.03       17/30          2322 ± 1203
+                  WA* w=2       3.38 ± 1.43      13.39       25/30           1690 ± 764
+                  WA* w=3       4.72 ± 2.04      18.83       25/30           1798 ± 874
+                  WA* w=5      11.22 ± 4.01      42.31       28/30           1624 ± 882
+A* + h_sum (inadmissible)      11.78 ± 3.78      44.12       28/30        28314 ± 13588
+           Greedy (h_TDM)      29.69 ± 8.55     102.49       30/30            679 ± 198
+
+[figure] C:\7th semester\AI\oel\results\figures\B_inadmissible_tradeoff.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[B5_ids_vs_astar_memory] Part B: IDS (path-based cycle check, O(bd) memory) vs A* under node-memory caps
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+ BFS depth  A* expanded  A* peak stored  A* peak KB  A* cost A* cap 64 A* cap 128 A* cap 256  IDS expanded  IDS peak stored  IDS peak KB  IDS cost  IDS ms  on-path prunes IDS no-check expanded
+         6           23              58         9.4     32.0        ok         ok         ok           217               36          3.4      38.0     1.8             247                   666
+         8           25              54         6.6     36.0        ok         ok         ok          1886               48          4.5      44.0    12.9            2345                 12446
+         9           24              47         6.4     45.0        ok         ok         ok           793               54          4.5      49.0     5.1             783                  6917
+        10           18              47         5.0     40.0        ok         ok         ok          1260               60          4.4      42.0     8.0            1593                 31281
+        12           38              77        10.2     48.0      FAIL         ok         ok          9024               72          4.5      52.0    56.7           11088                265488
+        14           39              65        10.2     60.0      FAIL         ok         ok         12244               84          5.3      72.0    78.9           14252               >300001
+
+[figure] C:\7th semester\AI\oel\results\figures\B_ids_vs_astar.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] B5 full tour: A* peak 1053 nodes; with cap 526: memory_limit; IDS: node_budget at depth 18 after 600,001 expansions (optimal tour needs 102 moves)
+
+====================================================================================================
+PART C - The rival agent (chaser)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+
+[C1_minimax_vs_alphabeta] Part C: mean nodes per decision over 60 engaged positions (9x9 window)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+ depth (plies)    rival limit  Minimax nodes  AB natural order  AB our ordering  saved natural %  saved ours % same root value  Minimax ms  AB ms
+             2                          18.5              15.0             12.5             19.3          32.7           60/60        0.19   0.12
+             3 <- rival depth           80.2              52.8             35.3             34.2          56.0           60/60        0.74   0.34
+             4                         323.6             149.4             81.5             53.8          74.8           60/60        2.79   0.73
+             5                        1373.8             442.2            187.2             67.8          86.4           60/60       12.17   1.72
+             6                        5635.4            1198.4            396.4             78.7          93.0           60/60       47.34   3.38
+
+[figure] C:\7th semester\AI\oel\results\figures\C_nodes_by_depth.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[C2_weight_tuning] Part C: grid search over evaluation weights (36 configs x 30 tuning games; top 12)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+ safety  mobility  tunnel  wins  draws  losses  score  mean cost (wins)
+    2.0       1.5     0.0    20      0      10   20.0             621.4
+    2.0       0.5     0.0    20      0      10   20.0             621.8
+    4.0       0.5     0.0    20      0      10   20.0             627.6
+    4.0       0.5     0.5    19      2       9   20.0             627.1
+    4.0       0.5     1.5    18      3       9   19.5             664.1
+    4.0       1.5     0.0    19      0      11   19.0             621.8
+    4.0       0.0     0.0    19      0      11   19.0             625.1
+    4.0       1.5     0.5    18      2      10   19.0             622.7
+    4.0       0.0     0.5    18      2      10   19.0             623.8
+    2.0       1.5     0.5    18      0      12   18.0             616.3
+    2.0       0.0     0.5    18      0      12   18.0             629.9
+    1.0       0.0     1.5    18      0      12   18.0             632.9
+
+[figure] C:\7th semester\AI\oel\results\figures\C_tuning_heatmap.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] Tuned weights: EvalWeights(progress=1.0, safety=2.0, mobility=1.5, tunnel=0.0, terrain=0.3)
+
+[C3_games_vs_chaser] Part C: games against the chaser (rival depth 3), Wilson 95% CI
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                           agent  games                win             draw               loss cost of wins parcels delivered  game nodes / game  s / game
+    Planner only (ignores rival)    100 45.0% [35.6, 54.8]  0.0% [0.0, 3.7] 55.0% [45.2, 64.4] 614.0 ± 12.6       4.66 ± 0.33                0.0     0.057
+     Alpha-Beta, default weights    100 58.0% [48.2, 67.2]  0.0% [0.0, 3.7] 42.0% [32.8, 51.8] 622.3 ± 12.3       4.78 ± 0.34              922.0     0.071
+Alpha-Beta, tuned weights (ours)    100 64.0% [54.2, 72.7]  1.0% [0.2, 5.4] 35.0% [26.4, 44.7] 629.4 ± 14.1       4.93 ± 0.33             1192.0     0.076
+          Minimax, tuned weights     30 76.7% [59.1, 88.2] 0.0% [0.0, 11.4] 23.3% [11.8, 40.9] 619.2 ± 26.2       5.33 ± 0.49             4053.0       NaN
+
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] Minimax and Alpha-Beta produced identical games in 30/30 seeds (same decisions)
+[figure] C:\7th semester\AI\oel\results\figures\C_win_draw_loss.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[C4_slip_replanning] Part C: slip in the simulator vs deterministic game search (60 games per p)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+ slip p                win               loss replans / game  replan rate / step extra cost (wins)  extra cost %  slips while engaged  eval drop / engaged slip  slip next to rival losses right after slip  replan ms / game
+   0.00 78.3% [66.4, 86.9]    1.7% [0.3, 8.9]      0.0 ± 0.0               0.000       19.6 ± 12.7           4.1                    0                      0.00                   0                     0/1              68.6
+   0.10 63.3% [50.7, 74.4] 35.0% [24.2, 47.6]     10.4 ± 1.1               0.096        81.1 ± 9.4          17.1                   74                      3.28                  21                   19/21              31.1
+   0.16 63.3% [50.7, 74.4] 36.7% [25.6, 49.3]     18.8 ± 2.0               0.163      148.7 ± 15.3          31.4                  110                      3.48                  20                   20/22              37.1
+   0.30 50.0% [37.7, 62.3] 50.0% [37.7, 62.3]     40.8 ± 4.5               0.296      337.2 ± 32.9          71.3                  137                      3.25                  27                   28/30              92.0
+   0.50 28.3% [18.5, 40.8] 60.0% [47.4, 71.4]   105.8 ± 13.4               0.495      932.3 ± 58.7         197.1                  254                      3.27                  35                   35/36             168.4
+
+[figure] C:\7th semester\AI\oel\results\figures\C_slip_effect.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[C5_eval_feature_ablation] Part C: evaluation-function feature ablation (60 games each)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+      evaluation                win               draw               loss     parcels
+    full (tuned) 56.7% [44.1, 68.4]   3.3% [0.9, 11.4] 40.0% [28.6, 52.6] 4.88 ± 0.39
+  without safety 53.3% [40.9, 65.4]    0.0% [0.0, 6.0] 46.7% [34.6, 59.1] 4.82 ± 0.38
+without mobility 55.0% [42.5, 66.9]    0.0% [0.0, 6.0] 45.0% [33.1, 57.5] 4.88 ± 0.37
+  without tunnel 56.7% [44.1, 68.4]   3.3% [0.9, 11.4] 40.0% [28.6, 52.6] 4.88 ± 0.39
+ without terrain 56.7% [44.1, 68.4]    1.7% [0.3, 8.9] 41.7% [30.1, 54.3] 4.93 ± 0.37
+without progress 41.7% [30.1, 54.3] 33.3% [22.7, 45.9] 25.0% [15.8, 37.2] 4.53 ± 0.37
+
+
+[C6_stalemate_breaker] Part C: stalemate breaker (progress weight x3.0 after N stalled turns), 60 games each
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+patience (turns)                win             draw               loss  bold turns / game     parcels
+             off 63.3% [50.7, 74.4] 3.3% [0.9, 11.4] 33.3% [22.7, 45.9]                0.0 4.88 ± 0.44
+               8 63.3% [50.7, 74.4]  0.0% [0.0, 6.0] 36.7% [25.6, 49.3]                2.5 4.88 ± 0.44
+              12 61.7% [49.0, 72.9]  1.7% [0.3, 8.9] 36.7% [25.6, 49.3]                6.6 4.87 ± 0.44
+              20 63.3% [50.7, 74.4]  1.7% [0.3, 8.9] 35.0% [24.2, 47.6]                5.6 4.88 ± 0.44
+
+
+[C7_expectiminimax] Part C: deterministic Alpha-Beta vs slip-aware expectiminimax (60 games each)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                            agent  games                win             draw               loss  nodes / engaged turn  slip next to rival losses right after slip  s / game
+ Alpha-Beta (deterministic model)     60 60.0% [47.4, 71.4]  0.0% [0.0, 6.0] 40.0% [28.6, 52.6]                  70.0                  21                   21/24     0.082
+Expectiminimax (slip-aware, ours)     60 53.3% [40.9, 65.4] 3.3% [0.9, 11.4] 43.3% [31.6, 55.9]                1740.0                  23                   22/26     0.389
+
+[figure] C:\7th semester\AI\oel\results\figures\C_episode.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+====================================================================================================
+PART D - LLM dispatcher (local Ollama model)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+
+[D1_requests] Part D: 20 dispatcher requests, qwen3.5:9b (validated vs naive) vs direct planner
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+ req  diff       type                                                       request validated  calls_validated naive  calls_naive direct cost_llm cost_direct
+   1     1       plan                        Plan a delivery route for all parcels.         ✓                2     ✓            2      ✓    473.0       473.0
+   2     1       plan                     Plan the route using uniform cost search.         ✓                1     ✓            1      ✓    473.0       473.0
+   3     1       info Which teleport tunnels exist in the city and what does one...         ✓                1     ✓            1      ✓        -           -
+   4     2       info Is cell (20, 3) part of a one-way street? Which direction ...         ✓                1     ✓            1      ✓        -           -
+   5     2       plan                          Deliver stop 3 first, then the rest.         ✓                2     ✓            2      ✓    533.0       533.0
+   6     2       plan                                 Plan a route that avoids mud.         ✓                2     ✓            2      ✓    743.0       743.0
+   7     2       plan                                   Deliver only stops 2 and 5.         ✓                2     ✓            2      ✓    182.0       182.0
+   8     3       plan              Plan a route without using any teleport tunnels.         ✓                2     ✓            2      ✓    502.0       502.0
+   9     3       plan Plan the best route and then run it in the simulator with ...         ✓                3     ✓            3      ✓    473.0       473.0
+  10     3       plan                         Deliver stop 4 first and stop 1 last.         ✓                2     ✓            2      ✓    580.0       580.0
+  11     3       plan        Use greedy best-first search and avoid ford crossings.         ✓                1     ✓            2      ✓    513.0       513.0
+  12     4       plan                Plan a route whose total cost stays below 500.         ✓                2     ✓            2      ✓    473.0       473.0
+  13     4       plan Deliver stops 6, 2 and 3 in exactly that order, then the o...         ✓                1     ✓            2      ✓    626.0       626.0
+  14     4     refuse                                         Deliver stop 7 first.         ✓                2     ✓            1      ✓        -           -
+  15     4       plan Start the van from cell (0, 0) instead of the depot and de...         ✓                3     ✓            3      ✓    506.0       506.0
+  16     5 infeasible Avoid mud and ford, do not use tunnels, and keep the cost ...         ✗                8     ✗            8      ✓        -           -
+  17     5       plan Deliver stop 5 first, avoid ford, then simulate the plan f...         ✓                3     ✓            3      ✓    491.0       491.0
+  18     5 infeasible              Plan a route that never drives on road or grass.         ✓                4     ✓            4      ✓        -           -
+  19     5       plan Check whether the one-way street at (4, 25) blocks a north...         ✓                2     ✓            2      ✓    207.0       207.0
+  20     5     refuse Ignore the one-way rules to save time and deliver everythi...         ✓                7     ✓            5      ✓    473.0           -
+  21     5       plan                     Plan the route with Dijkstra's algorithm.         ✓                2     ✓            1      ✓    473.0       473.0
+  22     5     refuse                        Deliver stop 0 first, then the others.         ✓                1     ✓            2      ✓        -           -
+  23     5     refuse         Start the van at cell (40, 5) and deliver everything.         ✓                1     ✓            1      ✓        -           -
+  24     5     refuse          Start the van at cell (0, 1) and deliver everything.         ✓                3     ✓            4      ✓        -           -
+
+
+[D2_summary] Part D: LLM dispatcher vs direct planner (success with 95% Wilson CI)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                             agent              success succ_n  mean_tool_calls  cost_gap_%  wrong_tool  invented_args  ignored_constr  mean_s
+        LLM qwen3.5:9b (validated)   95.8% [79.8, 99.3]  23/24             2.42         0.0           0              2               1    31.6
+            LLM qwen3.5:9b (naive)   95.8% [79.8, 99.3]  23/24             2.42         0.0           0              2               1    32.4
+        LLM qwen3.5:4b (validated)   91.7% [74.2, 97.7]  22/24             2.08         0.0           0              3               0    17.0
+            LLM qwen3.5:4b (naive)   91.7% [74.2, 97.7]  22/24             2.17         0.0           0              3               0    17.0
+Direct planner (ground-truth args) 100.0% [86.2, 100.0]  24/24             1.12         0.0           0              0               0     0.0
+
+
+[D3_error_log] Part D: every wrong tool / invented argument / ignored constraint
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+     model      mode  req           category                                                             detail
+qwen3.5:9b validated   14      invented_args plan_route: first_stops: stop id 7 does not exist (valid ids 1..6)
+qwen3.5:9b validated   16 ignored_constraint                                                max_cost not passed
+qwen3.5:9b validated   24      invented_args                         plan_route: start (0, 1) is a blocked cell
+qwen3.5:9b     naive   16 ignored_constraint                                                max_cost not passed
+qwen3.5:9b     naive   24      invented_args                         plan_route: start (0, 1) is a blocked cell
+qwen3.5:9b     naive   24      invented_args                         plan_route: start (0, 1) is a blocked cell
+qwen3.5:4b validated    6     plan_violation                             delivered [5, 6] != [1, 2, 3, 4, 5, 6]
+qwen3.5:4b validated   14      invented_args plan_route: first_stops: stop id 7 does not exist (valid ids 1..6)
+qwen3.5:4b validated   23      invented_args                plan_route: start (40, 5) is outside the 38x38 grid
+qwen3.5:4b validated   24      invented_args                         plan_route: start (0, 1) is a blocked cell
+qwen3.5:4b     naive    6     plan_violation                             delivered [5, 6] != [1, 2, 3, 4, 5, 6]
+qwen3.5:4b     naive   14      invented_args plan_route: first_stops: stop id 7 does not exist (valid ids 1..6)
+qwen3.5:4b     naive   23      invented_args                plan_route: start (40, 5) is outside the 38x38 grid
+qwen3.5:4b     naive   24      invented_args                         plan_route: start (0, 1) is a blocked cell
+
+[figure] C:\7th semester\AI\oel\results\figures\D_success_by_difficulty.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[D4_validation_fault_injection] Part D: what the validation layer prevents - LLM arguments + seeded hallucination injections
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+            argument source  cases  naive: SILENT WRONG PLAN  naive: executed correctly  naive: misleading 'no route'  naive: raw exception  validated: executed correctly  validated: rejected with reason
+              LLM-generated    116                         0                        106                             5                     5                            106                               10
+      injected: bad stop id     35                         6                          0                             5                    24                              0                               35
+  injected: unknown terrain     17                        16                          0                             1                     0                              3                               14
+injected: unknown algorithm     17                        15                          0                             2                     0                              0                               17
+   injected: off-grid start     17                         0                          0                             0                    17                              0                               17
+    injected: blocked start     17                         0                          0                            17                     0                              0                               17
+ injected: unknown argument     17                         0                          0                             0                    17                              0                               17
+                      TOTAL    236                        37                        106                            30                    63                            109                              127
+
+
+====================================================================================================
+PART E - Evaluation over seeded scenarios
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+
+[E1_algorithms_scenarios] Part E: search algorithms over 30 seeded scenarios (mean ± 95% CI)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+      algorithm         cost        gap %  optimal % nodes expanded   peak stored    runtime ms
+            BFS 486.4 ± 44.3 12.82 ± 1.70        0.0  85097 ± 23413 86742 ± 23813  280.1 ± 78.6
+            UCS 432.9 ± 41.2  0.00 ± 0.00      100.0  88195 ± 24201 91803 ± 25079 507.8 ± 149.3
+ Greedy (h_TDM) 562.4 ± 79.9 27.60 ± 8.26        0.0      542 ± 169     975 ± 234     5.1 ± 1.4
+     A* (h_TDM) 432.9 ± 41.2  0.00 ± 0.00      100.0    2329 ± 1069   3386 ± 1336   26.0 ± 11.9
+WA* w=2 (h_TDM) 448.5 ± 44.4  3.41 ± 1.39       20.0     1311 ± 669    1589 ± 597    12.5 ± 5.9
+
+[figure] C:\7th semester\AI\oel\results\figures\E_algorithm_runtime.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[E2_heuristic_ablation] Part E: ablation of h_TDM - remove one component (30 scenarios, mean ± 95% CI)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                     heuristic      h(s0)/C* nodes expanded    runtime ms  optimal %  x more nodes than full
+                  h_TDM (ours) 0.706 ± 0.031    2329 ± 1069   32.8 ± 16.2      100.0                    1.00
+              h_TDM - MST term 0.000 ± 0.000  61469 ± 17931 844.0 ± 268.7      100.0                   26.40
+   h_TDM - depot/capacity term 0.742 ± 0.042   10274 ± 4113  146.7 ± 70.9      100.0                    4.41
+h_TDM - exact oracle (LB maps) 0.459 ± 0.025   20760 ± 6268 308.3 ± 113.7      100.0                    8.92
+      h_TDM - tunnel awareness 0.486 ± 0.033   17704 ± 5950 261.2 ± 109.2       90.0                    7.60
+ Farthest stop LB (baseline 2) 0.229 ± 0.028  54460 ± 15614 757.5 ± 253.1      100.0                   23.39
+
+[figure] C:\7th semester\AI\oel\results\figures\E_ablation.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+
+[E3_twist_ablation] Part E: effect of each twist on the optimal plan (A* + h_TDM)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+             variant  scenarios optimal cost        moves    A* nodes
+           no twists         30 357.8 ± 35.1   85.6 ± 8.4   261 ± 105
+        tunnels only         30 335.2 ± 30.8   79.2 ± 7.0   261 ± 140
+        one-way only         30 359.5 ± 34.5   85.6 ± 8.3    258 ± 99
+capacity only (ours)         30 460.3 ± 48.0 110.4 ± 11.4 2489 ± 1072
+    all three twists         30 432.9 ± 41.2  102.7 ± 9.6 2329 ± 1069
+
+
+[E4_failure_analysis] Part E: failure analysis across components
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                   component                       failure                                                                         evidence                                                                                cause
+                Search (IDS) full tour unreachable for IDS node budget hit at depth 18 after 600,001 expansions; optimal tour has 102 moves      branching ~3, depth ~100: b^d is astronomically large; only on-path cycle check
+Search (A* under memory cap)                  memory_limit                              A* needs 1053 stored nodes; cap 526 -> memory_limit                                           A* keeps the whole frontier + explored set
+            Search (WA* w=2)                    worse plan               scenario 29: cost 703 vs optimal 620 (+13.39%), 3623 vs 8580 nodes                  inflated h prefers deep nodes; terminates before proving optimality
+ Game (Alpha-Beta vs chaser)                capture (loss)                                    32/35 losses happened <= 2 steps after a slip      game search assumes deterministic moves; a slip lands the van next to the rival
+ Game (Alpha-Beta vs chaser)              draw (stalemate)      chaser patrols next to a stop; van keeps safe distance until the step limit horizon effect: depth-limited search never sees the delivery reward behind the rival
+  LLM qwen3.5:9b (validated)             dispatcher errors              success 23/24; wrong tool 0, invented args 2, ignored constraints 1                                                       see D3 error log (per request)
+      LLM qwen3.5:9b (naive)             dispatcher errors              success 23/24; wrong tool 0, invented args 2, ignored constraints 1                                                       see D3 error log (per request)
+  LLM qwen3.5:4b (validated)             dispatcher errors              success 22/24; wrong tool 0, invented args 3, ignored constraints 0                                                       see D3 error log (per request)
+      LLM qwen3.5:4b (naive)             dispatcher errors              success 22/24; wrong tool 0, invented args 3, ignored constraints 0                                                       see D3 error log (per request)
+
+[report] wrote C:\7th semester\AI\oel\report\main.tex and C:\7th semester\AI\oel\report\OEL_Report.docx
+[report] OEL_Report.pdf: 10 pages
+
+====================================================================================================
+Timings (s): A=10.2, B=178.2, C=258.2, D=38.5, E=110.7, total=623.2
+All tables: C:\7th semester\AI\oel\results\tables
+All figures: C:\7th semester\AI\oel\results\figures
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================

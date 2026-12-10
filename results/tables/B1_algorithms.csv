@@ -1,0 +1,15 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Part B: all six from-scratch algorithms on our instance
+problem,algorithm,found,status,cost,steps,expanded,peak_stored,peak_KB,runtime_ms
+"full tour (6 stops, C=3)",BFS,True,ok,497.0,100,124498,127686,23105.8,1442.01
+"full tour (6 stops, C=3)",UCS,True,ok,473.0,102,138766,146438,38014.9,3845.09
+"full tour (6 stops, C=3)",Greedy (h_TDM),True,ok,549.0,110,158,434,24.1,6.92
+"full tour (6 stops, C=3)",A* (h_TDM),True,ok,473.0,102,557,1053,200.5,27.92
+"full tour (6 stops, C=3)",DLS (l=40),False,node_budget,,0,200001,240,12.6,1525.4
+"full tour (6 stops, C=3)",IDS,False,node_budget,,0,300001,102,8.8,2590.37
+single leg: depot -> stop 5,BFS,True,ok,49.0,9,52,64,13.5,0.69
+single leg: depot -> stop 5,UCS,True,ok,45.0,9,64,94,12.7,0.77
+single leg: depot -> stop 5,DLS (l=12),True,ok,57.0,11,406,72,3.4,3.4
+single leg: depot -> stop 5,IDS,True,ok,49.0,9,793,54,4.4,5.01
+single leg: depot -> stop 5,Greedy (h_TDM),True,ok,47.0,9,9,29,2.6,0.38
+single leg: depot -> stop 5,A* (h_TDM),True,ok,45.0,9,9,33,3.3,0.41

@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+heuristic & nodes expanded & runtime ms & peak stored & cost & optimal \% & speed-up vs UCS \\
+\midrule
+h=0 (UCS) & 95326 $\pm$ 24682 & 727.8 $\pm$ 204.1 & 99335 $\pm$ 25676 & 491.9 $\pm$ 39.6 & 100 & 1 \\
+Manhattan x c\_min (baseline 1) & 75712 $\pm$ 20136 & 799.2 $\pm$ 226.5 & 79639 $\pm$ 21181 & 492.1 $\pm$ 39.5 & 96.700 & 1.300 \\
+Farthest stop LB (baseline 2) & 59568 $\pm$ 15519 & 638.3 $\pm$ 179.8 & 64543 $\pm$ 16751 & 491.9 $\pm$ 39.6 & 100 & 1.600 \\
+Tunnel-aware Manhattan & 76660 $\pm$ 20249 & 822.0 $\pm$ 233.4 & 81680 $\pm$ 21510 & 491.9 $\pm$ 39.6 & 100 & 1.200 \\
+h\_TDM (ours) & 3367 $\pm$ 1490 & 37.7 $\pm$ 16.9 & 4625 $\pm$ 1829 & 491.9 $\pm$ 39.6 & 100 & 28.300 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,8 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Part B: A* with each heuristic on our instance
+heuristic,h(start),cost,expanded,peak_stored,peak_KB,runtime_ms
+h=0 (UCS),0.0,473.0,138766,146438,43270.5,6394.3
+Manhattan x c_min (baseline 1),27.0,473.0,111383,118003,39578.5,6341.3
+Farthest stop LB (baseline 2),128.0,473.0,83603,90684,28125.5,4857.3
+Tunnel-aware Manhattan,27.0,473.0,112356,120689,39869.2,6409.4
+h_TDM (ours),367.0,473.0,557,1053,201.3,28.6

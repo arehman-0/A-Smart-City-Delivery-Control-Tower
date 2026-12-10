@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+heuristic & h(start) & cost & expanded & peak\_stored & peak\_KB & runtime\_ms \\
+\midrule
+h=0 (UCS) & 0 & 473 & 138,766 & 146,438 & 43270.500 & 6394.300 \\
+Manhattan x c\_min (baseline 1) & 27 & 473 & 111,383 & 118,003 & 39578.500 & 6341.300 \\
+Farthest stop LB (baseline 2) & 128 & 473 & 83,603 & 90,684 & 28125.500 & 4857.300 \\
+Tunnel-aware Manhattan & 27 & 473 & 112,356 & 120,689 & 39869.200 & 6409.400 \\
+h\_TDM (ours) & 367 & 473 & 557 & 1053 & 201.300 & 28.600 \\
+\bottomrule
+\end{tabular}

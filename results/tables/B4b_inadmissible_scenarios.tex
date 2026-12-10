@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrr}
+\toprule
+variant & gap \% (mean $\pm$ CI) & max gap \% & worse plans & expanded (mean $\pm$ CI) \\
+\midrule
+A* (h\_TDM, w=1) & 0.00 $\pm$ 0.00 & 0 & 0/30 & 3367 $\pm$ 1490 \\
+WA* w=1.25 & 0.72 $\pm$ 0.52 & 6.270 & 12/30 & 2571 $\pm$ 1205 \\
+WA* w=1.5 & 1.94 $\pm$ 1.01 & 9.030 & 17/30 & 2322 $\pm$ 1203 \\
+WA* w=2 & 3.38 $\pm$ 1.43 & 13.390 & 25/30 & 1690 $\pm$ 764 \\
+WA* w=3 & 4.72 $\pm$ 2.04 & 18.830 & 25/30 & 1798 $\pm$ 874 \\
+WA* w=5 & 11.22 $\pm$ 4.01 & 42.310 & 28/30 & 1624 $\pm$ 882 \\
+A* + h\_sum (inadmissible) & 11.78 $\pm$ 3.78 & 44.120 & 28/30 & 28314 $\pm$ 13588 \\
+Greedy (h\_TDM) & 29.69 $\pm$ 8.55 & 102.490 & 30/30 & 679 $\pm$ 198 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+heuristic & states & overestimates & overestimate \% & max overestimate & admissible & mean h/h* & edges & consistency viol. & consistent \\
+\midrule
+Manhattan x c\_min (baseline 1) & 223,992 & 461 & 0.206 & 95 & NO & 0.163 & 679,278 & 550 & NO \\
+Tunnel-aware Manhattan & 223,992 & 0 & 0 & 0 & yes & 0.149 & 679,278 & 0 & yes \\
+Farthest stop LB (baseline 2) & 223,992 & 0 & 0 & 0 & yes & 0.291 & 679,278 & 0 & yes \\
+h\_TDM (ours) & 223,992 & 0 & 0 & 0 & yes & 0.932 & 679,278 & 0 & yes \\
+h\_TDM - MST term & 223,992 & 0 & 0 & 0 & yes & 0.272 & 679,278 & 0 & yes \\
+h\_TDM - depot/capacity term & 223,992 & 0 & 0 & 0 & yes & 0.755 & 679,278 & 0 & yes \\
+h\_TDM - exact oracle (LB maps) & 223,992 & 0 & 0 & 0 & yes & 0.571 & 679,278 & 0 & yes \\
+h\_TDM - tunnel awareness & 223,992 & 558 & 0.249 & 95 & NO & 0.604 & 679,278 & 563 & NO \\
+Sum of oracle distances (inadmissible) & 223,992 & 89,570 & 39.988 & 495 & NO & 0.958 & 679,278 & 210,316 & NO \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,9 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Part E: ablation of h_TDM - remove one component (30 scenarios, mean ± 95% CI)
+heuristic,h(s0)/C*,nodes expanded,runtime ms,optimal %,x more nodes than full
+h_TDM (ours),0.706 ± 0.031,2329 ± 1069,32.8 ± 16.2,100.0,1.0
+h_TDM - MST term,0.000 ± 0.000,61469 ± 17931,844.0 ± 268.7,100.0,26.4
+h_TDM - depot/capacity term,0.742 ± 0.042,10274 ± 4113,146.7 ± 70.9,100.0,4.41
+h_TDM - exact oracle (LB maps),0.459 ± 0.025,20760 ± 6268,308.3 ± 113.7,100.0,8.92
+h_TDM - tunnel awareness,0.486 ± 0.033,17704 ± 5950,261.2 ± 109.2,90.0,7.6
+Farthest stop LB (baseline 2),0.229 ± 0.028,54460 ± 15614,757.5 ± 253.1,100.0,23.39

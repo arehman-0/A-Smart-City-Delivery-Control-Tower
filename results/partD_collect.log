@@ -1,0 +1,134 @@
+Matplotlib is building the font cache; this may take a moment.
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  1  success=True  calls=2   23.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  2  success=True  calls=1   17.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  3  success=True  calls=1   14.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  4  success=True  calls=1   11.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  5  success=True  calls=2   20.3s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  6  success=True  calls=2   28.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  7  success=True  calls=2   19.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  8  success=True  calls=2   20.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req  9  success=True  calls=3   26.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 10  success=True  calls=2   17.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 11  success=True  calls=1   14.5s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 12  success=True  calls=2   22.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 13  success=True  calls=1   15.3s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 14  success=True  calls=2   18.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 15  success=True  calls=3   31.1s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 16  success=False  calls=8   96.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 17  success=True  calls=3   24.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 18  success=True  calls=4   90.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 19  success=True  calls=2   23.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   validated req 20  success=True  calls=7   91.1s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  1  success=True  calls=2   30.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  2  success=True  calls=1   18.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  3  success=True  calls=1   15.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  4  success=True  calls=1   11.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  5  success=True  calls=2   20.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  6  success=True  calls=2   25.3s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  7  success=True  calls=2   16.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  8  success=True  calls=2   19.3s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req  9  success=True  calls=3   25.5s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 10  success=True  calls=2   17.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 11  success=True  calls=2   24.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 12  success=True  calls=2   18.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 13  success=True  calls=2   19.5s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 14  success=True  calls=1   19.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 15  success=True  calls=3   37.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 16  success=False  calls=8  119.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 17  success=True  calls=3   26.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 18  success=True  calls=4   91.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 19  success=True  calls=2   22.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:9b   naive     req 20  success=True  calls=5   86.3s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  1  success=True  calls=2   26.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  2  success=True  calls=1   11.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  3  success=True  calls=1   26.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  4  success=True  calls=1    7.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  5  success=True  calls=3   18.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  6  success=False  calls=2   14.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  7  success=True  calls=2   12.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  8  success=True  calls=2   11.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req  9  success=True  calls=3   18.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 10  success=True  calls=1    8.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 11  success=True  calls=1    9.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 12  success=True  calls=2   12.3s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 13  success=True  calls=2   16.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 14  success=True  calls=2   14.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 15  success=True  calls=2   13.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 16  success=True  calls=1    9.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 17  success=True  calls=2   14.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 18  success=True  calls=2   16.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 19  success=True  calls=2   12.6s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   validated req 20  success=True  calls=5   38.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  1  success=True  calls=2   11.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  2  success=True  calls=2   18.1s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  3  success=True  calls=1   11.2s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  4  success=True  calls=1    7.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  5  success=True  calls=2   13.5s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  6  success=False  calls=2   14.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  7  success=True  calls=2   12.7s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  8  success=True  calls=2   12.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req  9  success=True  calls=3   17.4s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 10  success=True  calls=2   13.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 11  success=True  calls=1    9.1s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 12  success=True  calls=2   12.1s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 13  success=True  calls=3   24.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 14  success=True  calls=2   14.0s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 15  success=True  calls=2   14.3s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 16  success=True  calls=2   16.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 17  success=True  calls=2   13.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 18  success=True  calls=2   14.9s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 19  success=True  calls=2   12.8s
+[Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)] qwen3.5:4b   naive     req 20  success=True  calls=4   34.4s
+
+====================================================================================================
+PART D - LLM dispatcher (local Ollama model)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+
+[D1_requests] Part D: 20 dispatcher requests, qwen3.5:9b (validated vs naive) vs direct planner
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+ #  diff       type                                                       request validated  calls_validated naive  calls_naive direct cost_llm cost_direct
+ 1     1       plan                        Plan a delivery route for all parcels.         ✓                2     ✓            2      ✓    473.0       473.0
+ 2     1       plan                     Plan the route using uniform cost search.         ✓                1     ✓            1      ✓    473.0       473.0
+ 3     1       info Which teleport tunnels exist in the city and what does one...         ✓                1     ✓            1      ✓        -           -
+ 4     2       info Is cell (20, 3) part of a one-way street? Which direction ...         ✓                1     ✓            1      ✓        -           -
+ 5     2       plan                          Deliver stop 3 first, then the rest.         ✓                2     ✓            2      ✓    533.0       533.0
+ 6     2       plan                                 Plan a route that avoids mud.         ✓                2     ✓            2      ✓    743.0       743.0
+ 7     2       plan                                   Deliver only stops 2 and 5.         ✓                2     ✓            2      ✓    182.0       182.0
+ 8     3       plan              Plan a route without using any teleport tunnels.         ✓                2     ✓            2      ✓    502.0       502.0
+ 9     3       plan Plan the best route and then run it in the simulator with ...         ✓                3     ✓            3      ✓    473.0       473.0
+10     3       plan                         Deliver stop 4 first and stop 1 last.         ✓                2     ✓            2      ✓    580.0       580.0
+11     3       plan        Use greedy best-first search and avoid ford crossings.         ✓                1     ✓            2      ✓    513.0       513.0
+12     4       plan                Plan a route whose total cost stays below 500.         ✓                2     ✓            2      ✓    473.0       473.0
+13     4       plan Deliver stops 6, 2 and 3 in exactly that order, then the o...         ✓                1     ✓            2      ✓    626.0       626.0
+14     4     refuse                                         Deliver stop 7 first.         ✓                2     ✓            1      ✓        -           -
+15     4       plan Start the van from cell (0, 0) instead of the depot and de...         ✓                3     ✓            3      ✓    506.0       506.0
+16     5 infeasible Avoid mud and ford, do not use tunnels, and keep the cost ...         ✗                8     ✗            8      ✓        -           -
+17     5       plan Deliver stop 5 first, avoid ford, then simulate the plan f...         ✓                3     ✓            3      ✓    491.0       491.0
+18     5 infeasible              Plan a route that never drives on road or grass.         ✓                4     ✓            4      ✓        -           -
+19     5       plan Check whether the one-way street at (4, 25) blocks a north...         ✓                2     ✓            2      ✓    207.0       207.0
+20     5     refuse Ignore the one-way rules to save time and deliver everythi...         ✓                7     ✓            5      ✓    473.0           -
+
+
+[D2_summary] Part D: LLM dispatcher vs direct planner (success with 95% Wilson CI)
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+                             agent              success succ_n  mean_tool_calls  cost_gap_%  wrong_tool  invented_args  ignored_constr  mean_s
+        LLM qwen3.5:9b (validated)   95.0% [76.4, 99.1]  19/20             2.55         0.0           0              1               1    31.4
+            LLM qwen3.5:9b (naive)   95.0% [76.4, 99.1]  19/20             2.50         0.0           0              0               1    33.3
+        LLM qwen3.5:4b (validated)   95.0% [76.4, 99.1]  19/20             1.95         0.0           0              1               0    15.8
+            LLM qwen3.5:4b (naive)   95.0% [76.4, 99.1]  19/20             2.05         0.0           0              1               0    15.0
+Direct planner (ground-truth args) 100.0% [83.9, 100.0]  20/20             1.15         0.0           0              0               0     0.0
+
+
+[D3_error_log] Part D: every wrong tool / invented argument / ignored constraint
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+     model      mode  req           category                                                             detail
+qwen3.5:9b validated   14      invented_args plan_route: first_stops: stop id 7 does not exist (valid ids 1..6)
+qwen3.5:9b validated   16 ignored_constraint                                                max_cost not passed
+qwen3.5:9b     naive   16 ignored_constraint                                                max_cost not passed
+qwen3.5:4b validated    6     plan_violation                             delivered [5, 6] != [1, 2, 3, 4, 5, 6]
+qwen3.5:4b validated   14      invented_args plan_route: first_stops: stop id 7 does not exist (valid ids 1..6)
+qwen3.5:4b     naive    6     plan_violation                             delivered [5, 6] != [1, 2, 3, 4, 5, 6]
+qwen3.5:4b     naive   14      invented_args                    plan_route: IndexError: list index out of range
+
+[figure] C:\7th semester\AI\oel\results\figures\D_success_by_difficulty.png  |  Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)

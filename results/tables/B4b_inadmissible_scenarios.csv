@@ -1,0 +1,11 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Part B: optimality gap of inadmissible variants over 30 scenarios
+variant,gap % (mean ± CI),max gap %,worse plans,expanded (mean ± CI)
+"A* (h_TDM, w=1)",0.00 ± 0.00,0.0,0/30,3367 ± 1490
+WA* w=1.25,0.72 ± 0.52,6.27,12/30,2571 ± 1205
+WA* w=1.5,1.94 ± 1.01,9.03,17/30,2322 ± 1203
+WA* w=2,3.38 ± 1.43,13.39,25/30,1690 ± 764
+WA* w=3,4.72 ± 2.04,18.83,25/30,1798 ± 874
+WA* w=5,11.22 ± 4.01,42.31,28/30,1624 ± 882
+A* + h_sum (inadmissible),11.78 ± 3.78,44.12,28/30,28314 ± 13588
+Greedy (h_TDM),29.69 ± 8.55,102.49,30/30,679 ± 198

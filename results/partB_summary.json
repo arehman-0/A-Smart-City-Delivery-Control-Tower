@@ -1,0 +1,23 @@
+{
+  "stamp": "Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)",
+  "optimal_cost": 473.0,
+  "optimal_steps": 102,
+  "optimal_expanded": 557,
+  "reachable_states": 223992,
+  "wa2_worst_case": [
+    13.387096774193548,
+    29,
+    [
+      703.0,
+      620.0,
+      3623,
+      8580
+    ]
+  ],
+  "full_astar_peak": 1053,
+  "full_astar_cap": 526,
+  "full_astar_capped_status": "memory_limit",
+  "full_ids_status": "node_budget",
+  "full_ids_depth_reached": 18,
+  "full_ids_expanded": 600001
+}

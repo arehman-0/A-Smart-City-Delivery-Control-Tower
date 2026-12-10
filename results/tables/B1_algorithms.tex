@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+problem & algorithm & found & status & cost & steps & expanded & peak\_stored & peak\_KB & runtime\_ms \\
+\midrule
+full tour (6 stops, C=3) & BFS & 1 & ok & 497 & 100 & 124,498 & 127,686 & 23105.800 & 1442.010 \\
+full tour (6 stops, C=3) & UCS & 1 & ok & 473 & 102 & 138,766 & 146,438 & 38014.900 & 3845.090 \\
+full tour (6 stops, C=3) & Greedy (h\_TDM) & 1 & ok & 549 & 110 & 158 & 434 & 24.100 & 6.920 \\
+full tour (6 stops, C=3) & A* (h\_TDM) & 1 & ok & 473 & 102 & 557 & 1053 & 200.500 & 27.920 \\
+full tour (6 stops, C=3) & DLS (l=40) & 0 & node\_budget & -- & 0 & 200,001 & 240 & 12.600 & 1525.400 \\
+full tour (6 stops, C=3) & IDS & 0 & node\_budget & -- & 0 & 300,001 & 102 & 8.800 & 2590.370 \\
+single leg: depot -> stop 5 & BFS & 1 & ok & 49 & 9 & 52 & 64 & 13.500 & 0.690 \\
+single leg: depot -> stop 5 & UCS & 1 & ok & 45 & 9 & 64 & 94 & 12.700 & 0.770 \\
+single leg: depot -> stop 5 & DLS (l=12) & 1 & ok & 57 & 11 & 406 & 72 & 3.400 & 3.400 \\
+single leg: depot -> stop 5 & IDS & 1 & ok & 49 & 9 & 793 & 54 & 4.400 & 5.010 \\
+single leg: depot -> stop 5 & Greedy (h\_TDM) & 1 & ok & 47 & 9 & 9 & 29 & 2.600 & 0.380 \\
+single leg: depot -> stop 5 & A* (h\_TDM) & 1 & ok & 45 & 9 & 9 & 33 & 3.300 & 0.410 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+algorithm & cost & gap \% & optimal \% & nodes expanded & peak stored & runtime ms \\
+\midrule
+BFS & 486.4 $\pm$ 44.3 & 12.82 $\pm$ 1.70 & 0 & 85097 $\pm$ 23413 & 86742 $\pm$ 23813 & 280.1 $\pm$ 78.6 \\
+UCS & 432.9 $\pm$ 41.2 & 0.00 $\pm$ 0.00 & 100 & 88195 $\pm$ 24201 & 91803 $\pm$ 25079 & 507.8 $\pm$ 149.3 \\
+Greedy (h\_TDM) & 562.4 $\pm$ 79.9 & 27.60 $\pm$ 8.26 & 0 & 542 $\pm$ 169 & 975 $\pm$ 234 & 5.1 $\pm$ 1.4 \\
+A* (h\_TDM) & 432.9 $\pm$ 41.2 & 0.00 $\pm$ 0.00 & 100 & 2329 $\pm$ 1069 & 3386 $\pm$ 1336 & 26.0 $\pm$ 11.9 \\
+WA* w=2 (h\_TDM) & 448.5 $\pm$ 44.4 & 3.41 $\pm$ 1.39 & 20 & 1311 $\pm$ 669 & 1589 $\pm$ 597 & 12.5 $\pm$ 5.9 \\
+\bottomrule
+\end{tabular}

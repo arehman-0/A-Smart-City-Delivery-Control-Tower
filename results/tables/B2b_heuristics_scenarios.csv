@@ -1,0 +1,8 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Part B: heuristics over 30 seeded scenarios (mean ± 95% CI)
+heuristic,nodes expanded,runtime ms,peak stored,cost,optimal %,speed-up vs UCS
+h=0 (UCS),95326 ± 24682,727.8 ± 204.1,99335 ± 25676,491.9 ± 39.6,100.0,1.0
+Manhattan x c_min (baseline 1),75712 ± 20136,799.2 ± 226.5,79639 ± 21181,492.1 ± 39.5,96.7,1.3
+Farthest stop LB (baseline 2),59568 ± 15519,638.3 ± 179.8,64543 ± 16751,491.9 ± 39.6,100.0,1.6
+Tunnel-aware Manhattan,76660 ± 20249,822.0 ± 233.4,81680 ± 21510,491.9 ± 39.6,100.0,1.2
+h_TDM (ours),3367 ± 1490,37.7 ± 16.9,4625 ± 1829,491.9 ± 39.6,100.0,28.3
