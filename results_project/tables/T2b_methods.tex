@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+instance & method & solved & assignments tried & backtracks / steps & run time (s) & status \\
+\midrule
+daily (35 parcels) & Backtracking (chronological) & 100.0\% [72.2, 100.0] & 35 $\pm$ 0 & 0 $\pm$ 0 & 0.001 $\pm$ 0.000 & ok \\
+daily (35 parcels) & Backtracking + MRV & 100.0\% [72.2, 100.0] & 35 $\pm$ 0 & 0 $\pm$ 0 & 0.002 $\pm$ 0.000 & ok \\
+daily (35 parcels) & Backtracking + MRV + FC & 100.0\% [72.2, 100.0] & 35 $\pm$ 0 & 0 $\pm$ 0 & 0.030 $\pm$ 0.001 & ok \\
+daily (35 parcels) & Backtracking + MRV + FC + LCV & 100.0\% [72.2, 100.0] & 35 $\pm$ 0 & 0 $\pm$ 0 & 0.050 $\pm$ 0.004 & ok \\
+daily (35 parcels) & Min-conflicts (local search) & 100.0\% [72.2, 100.0] & 35 $\pm$ 0 & 0 $\pm$ 0 & 0.004 $\pm$ 0.000 & ok \\
+stress (107 parcels) & Backtracking (chronological) & 0.0\% [0.0, 27.8] & 100000 $\pm$ 0 & 100000 $\pm$ 0 & 2.549 $\pm$ 0.630 & limit \\
+stress (107 parcels) & Backtracking + MRV & 10.0\% [1.8, 40.4] & 73823 $\pm$ 30997 & 73812 $\pm$ 31004 & 1.774 $\pm$ 0.776 & limit,ok,unsatisfiable \\
+stress (107 parcels) & Backtracking + MRV + FC & 70.0\% [39.7, 89.2] & 8936 $\pm$ 19987 & 6264 $\pm$ 14141 & 6.126 $\pm$ 13.541 & limit,ok,unsatisfiable \\
+stress (107 parcels) & Backtracking + MRV + FC + LCV & 80.0\% [49.0, 94.3] & 140 $\pm$ 99 & 38 $\pm$ 64 & 0.194 $\pm$ 0.060 & ok,unsatisfiable \\
+stress (107 parcels) & Min-conflicts (local search) & 80.0\% [49.0, 94.3] & 55468 $\pm$ 73712 & 55276 $\pm$ 73583 & 15.659 $\pm$ 19.535 & not\_converged,ok \\
+\bottomrule
+\end{tabular}

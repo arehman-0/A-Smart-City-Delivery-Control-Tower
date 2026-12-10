@@ -1,0 +1,9 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+config & description & days & on-time rate \% & total route cost & interceptions & late & early & undelivered & reschedules \\
+\midrule
+C0 & OEL planner only (static tours, no CSP) & 30 & 16.4 $\pm$ 2.1 & 5744 $\pm$ 351 & 2.53 $\pm$ 0.75 & 0.9 $\pm$ 0.4 & 28.4 $\pm$ 0.8 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 \\
+C1 & C0 + CSP scheduling & 30 & 98.6 $\pm$ 1.4 & 8588 $\pm$ 527 & 4.07 $\pm$ 0.81 & 0.5 $\pm$ 0.5 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 4.1 $\pm$ 0.6 \\
+C2 & C1 + risk-aware costs & 30 & 98.6 $\pm$ 0.8 & 8770 $\pm$ 594 & 3.83 $\pm$ 0.73 & 0.4 $\pm$ 0.3 & 0.0 $\pm$ 0.0 & 0.1 $\pm$ 0.1 & 4.1 $\pm$ 0.7 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,30 @@
+{
+  "stamp": "Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)",
+  "weights": {
+    "progress": 1.0,
+    "safety": 2.0,
+    "battery": 0.5,
+    "delivered": 8.0,
+    "mobility": 0.5,
+    "tunnel": 0.5,
+    "danger": 12.0
+  },
+  "grid": {
+    "safety": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "danger": [
+      0.0,
+      6.0,
+      12.0
+    ],
+    "progress": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  },
+  "tuning_games": 30
+}

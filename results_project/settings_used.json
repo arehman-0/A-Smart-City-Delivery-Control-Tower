@@ -1,0 +1,212 @@
+{
+  "stamp": "Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)",
+  "members": [
+    [
+      "Abdul Rehman",
+      "00000458128"
+    ],
+    [
+      "Mushaf Ali Measum",
+      "00000457172"
+    ],
+    [
+      "Sibas Ayyub Khan",
+      "00000462562"
+    ]
+  ],
+  "quick": false,
+  "project": {
+    "instance_id": "d30f67fa",
+    "fleet_size": 4,
+    "vehicle_capacity": 5,
+    "vehicle_capabilities": [
+      [
+        "standard",
+        "hazmat"
+      ],
+      [
+        "standard"
+      ],
+      [
+        "standard",
+        "hazmat"
+      ],
+      [
+        "standard",
+        "fragile"
+      ]
+    ],
+    "special_parcel_classes": [
+      "hazmat",
+      "fragile"
+    ],
+    "parcels_per_day": 35,
+    "stress_test_parcels": 107,
+    "horizon_slots": 10,
+    "time_window_width_slots": 2,
+    "charging_bays": 2,
+    "bn_extra_causes": [
+      "sensor_outage",
+      "driver_fatigue"
+    ],
+    "risk_lambda": 1.99,
+    "disruptions": [
+      {
+        "slot": 2,
+        "type": "rival_swarm",
+        "target": 4
+      },
+      {
+        "slot": 6,
+        "type": "depot_outage",
+        "target": 2
+      },
+      {
+        "slot": 8,
+        "type": "vehicle_breakdown",
+        "target": 1
+      }
+    ],
+    "slot_length": 500.0
+  },
+  "oel_world": {
+    "instance_id": "d30f67fa",
+    "grid_size": 38,
+    "terrain_cost": {
+      "road": 3,
+      "grass": 5,
+      "mud": 7,
+      "ford": 9
+    },
+    "start_depot": [
+      25,
+      0
+    ],
+    "stops": {
+      "1": [
+        22,
+        13
+      ],
+      "2": [
+        20,
+        29
+      ],
+      "3": [
+        10,
+        6
+      ],
+      "4": [
+        12,
+        33
+      ],
+      "5": [
+        28,
+        6
+      ],
+      "6": [
+        28,
+        12
+      ]
+    },
+    "adversary": "chaser",
+    "rival_depth": 3,
+    "slip_probability": 0.16,
+    "capacity": 6,
+    "twists": {
+      "teleport_tunnels": true,
+      "one_way_streets": true,
+      "van_capacity (ours)": false
+    },
+    "tunnels": [
+      [
+        [
+          12,
+          36
+        ],
+        [
+          4,
+          19
+        ]
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        [
+          36,
+          33
+        ]
+      ],
+      [
+        [
+          9,
+          12
+        ],
+        [
+          27,
+          23
+        ]
+      ]
+    ],
+    "tunnel_cost": 4.0,
+    "n_oneway_cells": 84,
+    "free_cells": 1151
+  },
+  "settings": {
+    "fleet_size": null,
+    "vehicle_capacity": null,
+    "parcels_per_day": null,
+    "stress_test_parcels": null,
+    "horizon_slots": null,
+    "time_window_width_slots": null,
+    "charging_bays": null,
+    "risk_lambda": null,
+    "disruptions": null,
+    "slot_length": 500.0,
+    "trip_slack": 0.85,
+    "special_share": 0.2,
+    "battery_capacity": 1500.0,
+    "game_window": 7,
+    "agent_depth": 4,
+    "engage_radius": 5,
+    "rival_sense_radius": 7,
+    "intercept_penalty": 60.0,
+    "swarm_mode": "chasers",
+    "n_days": 30,
+    "n_games": 100,
+    "bn_days": 3000,
+    "csp_seeds": 10,
+    "llm_model": "qwen3.5:9b",
+    "llm_compare_model": "qwen3.5:4b",
+    "llm_url": "http://localhost:11434",
+    "oel": {
+      "slip_probability": null,
+      "rival_depth": null,
+      "start": null,
+      "stop_overrides": {},
+      "twists_enabled": {
+        "teleport_tunnels": true,
+        "one_way_streets": true,
+        "van_capacity": true
+      },
+      "capacity": 3,
+      "n_tunnels": 3,
+      "tunnel_cost": 4,
+      "n_oneway_segments": 12,
+      "rival_sense_radius": 7,
+      "rival_uses_tunnels": false,
+      "game_window": 9,
+      "engage_radius": 6,
+      "agent_depth": 4,
+      "max_steps_factor": 3.0,
+      "patience": 12,
+      "boldness": 3.0,
+      "n_scenarios": 30,
+      "n_games": 100,
+      "llm_model": "qwen3.5:9b",
+      "llm_compare_model": "qwen3.5:4b",
+      "llm_url": "http://localhost:11434"
+    }
+  }
+}

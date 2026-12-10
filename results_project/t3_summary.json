@@ -1,0 +1,246 @@
+{
+  "stamp": "Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)",
+  "queries": [
+    {
+      "id": "Q1",
+      "question": "P(delay | rainy rush hour)",
+      "evidence": "Weather=rain, RushHour=yes",
+      "answer": "no: 0.261, yes: 0.739"
+    },
+    {
+      "id": "Q2",
+      "question": "P(delay | east corridor, rush hour, clear)  - 'is the east corridor risky now?'",
+      "evidence": "Corridor=east, RushHour=yes, Weather=clear",
+      "answer": "no: 0.177, yes: 0.823"
+    },
+    {
+      "id": "Q3",
+      "question": "P(delay | tired driver, west, off-peak)",
+      "evidence": "DriverFatigue=yes, Corridor=west, RushHour=no",
+      "answer": "no: 0.571, yes: 0.429"
+    },
+    {
+      "id": "Q4",
+      "question": "P(weather | delay)  (diagnostic)",
+      "evidence": "Delay=yes",
+      "answer": "clear: 0.404, rain: 0.338, storm: 0.258"
+    },
+    {
+      "id": "Q5a",
+      "question": "P(congestion | delay)",
+      "evidence": "Delay=yes",
+      "answer": "low: 0.191, high: 0.809"
+    },
+    {
+      "id": "Q5b",
+      "question": "P(congestion | delay, sensor outage)  - EXPLAINING AWAY",
+      "evidence": "Delay=yes, SensorOutage=yes",
+      "answer": "low: 0.470, high: 0.530"
+    },
+    {
+      "id": "Q5c",
+      "question": "P(congestion | delay, tired driver)  - EXPLAINING AWAY",
+      "evidence": "Delay=yes, DriverFatigue=yes",
+      "answer": "low: 0.365, high: 0.635"
+    }
+  ],
+  "sampling": [
+    {
+      "id": "Q1",
+      "query": "P(Delay=yes | ...)",
+      "N": 1000,
+      "exact": 0.7385696929198735,
+      "sampling mean": 0.7177163270070194,
+      "95% CI": 0.017315849585030817,
+      "mean |error|": 0.038400265271188325,
+      "accepted": 119.93333333333334,
+      "acceptance %": 11.993333333333334,
+      "ms / run": 0.3559266682714224
+    },
+    {
+      "id": "Q1",
+      "query": "P(Delay=yes | ...)",
+      "N": 100000,
+      "exact": 0.7385696929198735,
+      "sampling mean": 0.7394690081566495,
+      "95% CI": 0.001301839995194753,
+      "mean |error|": 0.0026299687211750354,
+      "accepted": 11684.433333333332,
+      "acceptance %": 11.684433333333333,
+      "ms / run": 28.128093329723924
+    },
+    {
+      "id": "Q2",
+      "query": "P(Delay=yes | ...)",
+      "N": 1000,
+      "exact": 0.8229762738603194,
+      "sampling mean": 0.8244435728355649,
+      "95% CI": 0.024913918534991978,
+      "mean |error|": 0.0514940130665141,
+      "accepted": 40.4,
+      "acceptance %": 4.04,
+      "ms / run": 0.3529133410969128
+    },
+    {
+      "id": "Q2",
+      "query": "P(Delay=yes | ...)",
+      "N": 100000,
+      "exact": 0.8229762738603194,
+      "sampling mean": 0.8226543350582094,
+      "95% CI": 0.0018636419139951154,
+      "mean |error|": 0.003951322802901303,
+      "accepted": 4293.033333333334,
+      "acceptance %": 4.293033333333334,
+      "ms / run": 28.178219995849457
+    },
+    {
+      "id": "Q3",
+      "query": "P(Delay=yes | ...)",
+      "N": 1000,
+      "exact": 0.4288938362957963,
+      "sampling mean": 0.43753501704369924,
+      "95% CI": 0.05379960260688901,
+      "mean |error|": 0.11197485761323424,
+      "accepted": 16.7,
+      "acceptance %": 1.67,
+      "ms / run": 0.3547233354765922
+    },
+    {
+      "id": "Q3",
+      "query": "P(Delay=yes | ...)",
+      "N": 100000,
+      "exact": 0.4288938362957963,
+      "sampling mean": 0.43036262083164245,
+      "95% CI": 0.004316754934173338,
+      "mean |error|": 0.00946606526121283,
+      "accepted": 1691.2333333333333,
+      "acceptance %": 1.6912333333333334,
+      "ms / run": 28.065876674372703
+    },
+    {
+      "id": "Q4",
+      "query": "P(Weather=storm | ...)",
+      "N": 1000,
+      "exact": 0.2584949942299339,
+      "sampling mean": 0.2624430803314232,
+      "95% CI": 0.007959589898243588,
+      "mean |error|": 0.017667405165656437,
+      "accepted": 418.06666666666666,
+      "acceptance %": 41.806666666666665,
+      "ms / run": 0.3526933297204475
+    },
+    {
+      "id": "Q4",
+      "query": "P(Weather=storm | ...)",
+      "N": 100000,
+      "exact": 0.2584949942299339,
+      "sampling mean": 0.2586986896325179,
+      "95% CI": 0.0009640616416853645,
+      "mean |error|": 0.0019344500153141765,
+      "accepted": 42142.73333333333,
+      "acceptance %": 42.14273333333333,
+      "ms / run": 28.63964334052677
+    },
+    {
+      "id": "Q5a",
+      "query": "P(Congestion=high | ...)",
+      "N": 1000,
+      "exact": 0.8094391198727514,
+      "sampling mean": 0.8121177763874332,
+      "95% CI": 0.0076202076167470245,
+      "mean |error|": 0.01765357787193429,
+      "accepted": 419.6,
+      "acceptance %": 41.96,
+      "ms / run": 0.34449000377207994
+    },
+    {
+      "id": "Q5a",
+      "query": "P(Congestion=high | ...)",
+      "N": 100000,
+      "exact": 0.8094391198727514,
+      "sampling mean": 0.8100111883115115,
+      "95% CI": 0.0007471236959562833,
+      "mean |error|": 0.0016654808760718232,
+      "accepted": 42110.666666666664,
+      "acceptance %": 42.11066666666666,
+      "ms / run": 27.879269999296717
+    },
+    {
+      "id": "Q5b",
+      "query": "P(Congestion=high | ...)",
+      "N": 1000,
+      "exact": 0.5297773907075379,
+      "sampling mean": 0.5251257491548488,
+      "95% CI": 0.022519200554805843,
+      "mean |error|": 0.04498896579352521,
+      "accepted": 82.26666666666667,
+      "acceptance %": 8.226666666666667,
+      "ms / run": 0.3448366691979269
+    },
+    {
+      "id": "Q5b",
+      "query": "P(Congestion=high | ...)",
+      "N": 100000,
+      "exact": 0.5297773907075379,
+      "sampling mean": 0.5282710092718242,
+      "95% CI": 0.002072265110582479,
+      "mean |error|": 0.004471472444374107,
+      "accepted": 8535.3,
+      "acceptance %": 8.5353,
+      "ms / run": 27.232919996216275
+    },
+    {
+      "id": "Q5c",
+      "query": "P(Congestion=high | ...)",
+      "N": 1000,
+      "exact": 0.6354334743645476,
+      "sampling mean": 0.6224828534423285,
+      "95% CI": 0.02075168287876211,
+      "mean |error|": 0.04493209901432214,
+      "accepted": 129.8,
+      "acceptance %": 12.980000000000002,
+      "ms / run": 0.3336633400370677
+    },
+    {
+      "id": "Q5c",
+      "query": "P(Congestion=high | ...)",
+      "N": 100000,
+      "exact": 0.6354334743645476,
+      "sampling mean": 0.6346958434077918,
+      "95% CI": 0.001712462786487882,
+      "mean |error|": 0.0037863525207187535,
+      "accepted": 12907.6,
+      "acceptance %": 12.9076,
+      "ms / run": 27.31631666732331
+    }
+  ],
+  "loop_check": {
+    "dist": {
+      "no": 0.2962962962962963,
+      "yes": 0.7037037037037037
+    },
+    "accepted": 108,
+    "ms": 67.86219996865839
+  },
+  "calibration_mae": 0.026310300920118757,
+  "route_example": [
+    {
+      "route": "plain costs (C1)",
+      "goal": "(7, 31)",
+      "nominal cost": 199.0,
+      "risk-aware cost": 521.6099084076594,
+      "steps": 49,
+      "mean P(delay) on route": 0.8264269565690547,
+      "corridors": "centre,east,west"
+    },
+    {
+      "route": "risk-aware costs (C2)",
+      "goal": "(7, 31)",
+      "nominal cost": 216.0,
+      "risk-aware cost": 470.43252702914015,
+      "steps": 51,
+      "mean P(delay) on route": 0.6093145754304388,
+      "corridors": "east,north,west"
+    }
+  ]
+}

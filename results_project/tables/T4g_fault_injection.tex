@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrr}
+\toprule
+tool & arguments & fault & without validation & with validation \\
+\midrule
+plan\_route & \{"stops": [9, 2]\} & invented stop 9 & crash & rejected \\
+plan\_route & \{"stops": [0, 2]\} & stop 0 (off-by-one) -> silently stop 6 & SILENT (wrong answer) & rejected \\
+plan\_route & \{"stops": [2, 4], "avoid\_corridors": ["downtown"]\} & invented corridor & SILENT (wrong answer) & rejected \\
+query\_risk & \{"corridor": "east", "slot": 12\} & slot outside the day & SILENT (wrong answer) & rejected \\
+query\_risk & \{"corridor": "east", "weather": "snowy"\} & unknown weather & crash & rejected \\
+reschedule & \{"event": "vehicle\_breakdown", "slot": 3, "target": 7\} & van 7 does not exist & SILENT (wrong answer) & rejected \\
+reschedule & \{"event": "flood", "slot": 3, "target": 1\} & unknown event type & SILENT (wrong answer) & rejected \\
+simulate & \{"config": "C3"\} & unknown configuration & crash & rejected \\
+plan\_route & \{"stops": [1, 2], "speed": "fast"\} & unknown argument & crash & rejected \\
+\bottomrule
+\end{tabular}

@@ -1,129 +1,223 @@
-# CS-370 OEL — Autonomous Delivery Agent under Uncertainty and Competition
+# A Smart-City Delivery Control Tower
 
-**CS-370 Artificial Intelligence, Open Ended Lab (Fall 2026)**
+**CS-370 Artificial Intelligence, Semester Project (Fall 2026)**
 **Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)**
 
-A delivery van plans its tour through a grid city with search, dodges a rival with adversarial
-search, and takes orders from a local LLM dispatcher.
+Our OEL delivery city becomes a small delivery company. One control tower competes with a rival,
+schedules a fleet of vans, estimates the risk of delays, and answers requests in plain language.
+The OEL route planner is the core of the system, and every new part calls it through two functions:
+`plan(start, goals)` and `cost(a, b)`.
 
-> The **semester project** (Smart City Delivery Control Tower) is on the **`Project`** branch. It reuses
-> this OEL code as its core.
+![Architecture](results_project/figures/P0_architecture.png)
 
-Instance `d30f67fa`: 38×38 grid · 6 stops · **chaser** rival (depth 3) · slip 0.16 · assigned twists
-**teleport tunnels** and **one-way streets** · our third twist: **van capacity (C = 3)**.
+| Task | Technique (all written from scratch) | Headline result |
+|---|---|---|
+| 1. Rival agent | Minimax and Alpha-Beta on a 7×7 game, with our move ordering and a 7-feature evaluation | Alpha-Beta searches **76% fewer nodes** at depth 4 (**92%** at depth 6), with identical decisions. Interceptions fall from **37% to 27%** |
+| 2. Fleet scheduling | CSP with rules (a)–(f): backtracking with MRV, forward checking and LCV; min-conflicts | Solves the 107-parcel stress test in **~140 assignments**; plain backtracking gives up after 100,000. **Proves 2 stress variants unsatisfiable** |
+| 3. Delivery risk | Bayesian network with tables counted from 3,000 simulated days; pgmpy exact inference; our rejection sampling | Shows **explaining away** (0.81 → 0.53). Sampling error **0.004** at 100k samples |
+| 4. Control tower | Daily loop (CSP → routing → moves with slips and rivals → reschedule) and an LLM dispatcher with 4 validated tools | Scheduling raises on-time delivery from **16% to 79%** (disrupted days) and **99%** (normal days). The local `qwen3.5:9b` dispatcher gets **10/10** requests right |
 
-![Instance map](results/figures/A_instance_map.png)
+## Branches
+
+| Branch | Contents |
+|---|---|
+| `main` | The OEL (Autonomous Delivery Agent) as submitted |
+| `Project` | The semester project **plus** the OEL. Both run from here |
+
+On `Project`, nothing needs switching: `python run_all.py` runs the project and `python run_all.py --oel`
+runs the OEL.
 
 ## Quick start
 
 ```powershell
 pip install -r requirements.txt
-ollama pull qwen3.5:9b ; ollama pull qwen3.5:4b      # local LLM for Part D (no API key)
-python run_all.py                                     # every table and figure (~15 min)
-python -m streamlit run app.py                        # the UI (http://localhost:8501)
+ollama pull qwen3.5:9b ; ollama pull qwen3.5:4b     # local LLM, no API key needed
+python run_all.py                                    # all tables and figures (~30 min)
+python -m streamlit run dashboard.py                 # the control-tower dashboard
 ```
 
-The instance is regenerated from the CMS IDs on every run:
-`python oel_instance.py 00000458128 00000457172 00000462562`.
+| | Semester project | OEL |
+|---|---|---|
+| reproduce everything | `python run_all.py` | `python run_all.py --oel` |
+| user interface | `python -m streamlit run dashboard.py` | `python -m streamlit run app.py` |
+| code | `tower/`, `experiments_project/` | `src/`, `experiments/` |
+| results | `results_project/` | `results/` |
+
+The LLM runs are cached in `results_project/llm_cache.json`, so the results can be reproduced without
+a GPU.
+
+## Our instance
+
+```powershell
+python new_instance.py --project 00000458128 00000457172 00000462562
+```
+
+| Item | Value |
+|---|---|
+| City (from the OEL) | `d30f67fa`: 38×38 grid, depot (25,0), 6 stops, teleport tunnels and one-way streets |
+| Rival | chaser, search depth 3; slip probability 0.16 |
+| Fleet | 4 vans, capacity 5. Capabilities: V0 hazmat, V1 standard only, V2 hazmat, V3 fragile |
+| Parcels | 35 per day; the stress test has 107 |
+| Time | 10 slots per day; each time window is 2 slots |
+| Charging bays | 2 |
+| Extra risk causes | sensor outage, driver fatigue |
+| Risk factor λ | 1.99 |
+| Disruptions | slot 2 rival swarm (4 chasers) · slot 6 depot outage (2 slots) · slot 8 breakdown of V1 |
+
+The CMS IDs must be given on the command line. Without them the script hashes an empty string and
+returns the wrong instance, `e3b0c442`.
+
+![City map](results_project/figures/P0_city_map.png)
+
+---
 
 ## Results
 
 Every table and figure is produced by `python run_all.py` and carries the three names and CMS IDs.
-The tables are in `results/tables/` as CSV, Markdown and LaTeX, and the figures are in
-`results/figures/`.
+The tables are in `results_project/tables/` as CSV, Markdown and LaTeX, and the figures are in
+`results_project/figures/` as PNG and PDF.
 
-### Part A: World model
+### Task 1: Rival agent (adversarial search)
 
-The cost map and the legal-move masks are built with NumPy array operations. On the 38×38 grid this is
-**10.7×** faster than a Python loop for the cost map and **19.8×** for the move masks; on a 608×608
-grid the move masks are **373×** faster.
-
-### Part B: Route planning with our heuristic h_TDM
-
-h_TDM = the exact (reverse-UCS) distance to the nearest required node + a minimum spanning tree over
-the remaining stops, plus a depot term for reloading. It is proven admissible and was checked on all
-**223,992 reachable states**.
-
-| Full tour (6 stops, C = 3) | Cost | Nodes expanded | Time (ms) |
-|---|---:|---:|---:|
-| BFS | 497 | 124,498 | 1,442 |
-| UCS (optimal) | 473 | 138,766 | 3,845 |
-| Greedy (h_TDM) | 549 | 158 | 7 |
-| **A\* (h_TDM)** | **473** | **557** | **28** |
-
-| Heuristic | Overestimates (of 223,992 states) | Mean h/h* |
-|---|---:|---:|
-| Manhattan × c_min (textbook baseline) | 461 (**not admissible**: tunnels break it) | 0.163 |
-| Farthest stop (baseline 2) | 0 | 0.291 |
-| **h_TDM (ours)** | **0** | **0.932** |
-
-<p float="left">
-  <img src="results/figures/B_optimal_route.png" width="49%" />
-  <img src="results/figures/B_heuristic_nodes.png" width="49%" />
-</p>
-
-### Part C: The rival (Minimax and Alpha-Beta)
+The van (MAX) and the chaser (MIN, depth 3) play on a 7×7 board centred between them. Our
+evaluation function has seven features: progress to the next stop, distance to the chaser, battery
+margin, parcels delivered, mobility, tunnel escape, and **slip danger** (the chaser is one slip away).
+After every slip the van replans with the OEL planner.
 
 | Depth | Minimax nodes | Alpha-Beta + our ordering | Saved |
 |---:|---:|---:|---:|
-| 3 (rival depth) | 80.2 | 35.3 | 56% |
-| 4 | 323.6 | 81.5 | 75% |
-| 6 | 5,635.4 | 396.4 | 93% |
+| 2 | 20.6 | 13.0 | 37% |
+| 3 | 88.2 | 38.5 | 56% |
+| 4 | 368.6 | 90.2 | 76% |
+| 5 | 1,547.4 | 234.9 | 85% |
+| 6 | 6,443.7 | 517.7 | 92% |
 
-| Agent (100 games, Wilson 95% CI) | Win | Loss |
-|---|---|---|
-| Planner only (ignores the rival) | 45.0% [35.6, 54.8] | 55.0% |
-| Alpha-Beta, tuned weights (ours) | **64.0% [54.2, 72.7]** | **35.0%** |
+| Agent (100 games, Wilson 95% CI) | Win | Draw | Loss |
+|---|---|---|---|
+| Planner only (ignores the rival) | 63.0% [53.2, 71.8] | 0.0% | 37.0% [28.2, 46.8] |
+| Alpha-Beta, tuned weights | 63.0% [53.2, 71.8] | 10.0% | **27.0% [19.3, 36.4]** |
 
 <p float="left">
-  <img src="results/figures/C_nodes_by_depth.png" width="49%" />
-  <img src="results/figures/C_win_draw_loss.png" width="49%" />
+  <img src="results_project/figures/T1a_nodes_by_depth.png" width="49%" />
+  <img src="results_project/figures/T1c_win_draw_loss.png" width="49%" />
 </p>
 
-### Part D: LLM dispatcher (local Ollama model)
+### Task 2: Fleet scheduling (CSP)
 
-| Agent (24 requests) | Success |
+Each parcel's variable is X_p = (vehicle, slot). The rules are:
+
+* (a) the delivery is inside the parcel's time window;
+* (b) special parcels go only on capable vans;
+* (c) a van carries at most its capacity;
+* (d) travel times, checked with `cost()`: pairs of parcels plus an exact tour of each trip;
+* (e) charging bays;
+* (f) **tunnel exclusivity**, from our twist: one van per tunnel per slot.
+
+| Stress test (107 parcels, 10 seeds) | Solved | Assignments tried | Time (s) |
+|---|---|---|---|
+| Backtracking (chronological) | 0% | 100,000 (limit) | 1.6 |
+| Backtracking + MRV | 10% | 73,823 | 1.6 |
+| Backtracking + MRV + FC | 70% | 10,091 | 4.2 |
+| **Backtracking + MRV + FC + LCV** | **80%** | **140** | **0.19** |
+| Min-conflicts | 80% | 55,468 | 10.2 |
+
+The other 20% are **unsatisfiable**: fragile parcels can only travel on V3. Backtracking proves this;
+min-conflicts cannot.
+
+<p float="left">
+  <img src="results_project/figures/T2d_schedule_gantt.png" width="49%" />
+  <img src="results_project/figures/T2c_minconflicts_convergence.png" width="49%" />
+</p>
+
+### Task 3: Delivery risk (Bayesian network)
+
+The network has 7 nodes: Weather, RushHour and Corridor point to Congestion; Weather points to
+SensorOutage; RushHour points to DriverFatigue; and Congestion, SensorOutage and DriverFatigue point to
+Delay. Every table is counted from 3,000 simulated days (105,000 delivery legs).
+
+| Question (exact inference with pgmpy) | Answer |
 |---|---|
-| `qwen3.5:9b` | 23/24 (95.8%) |
-| `qwen3.5:4b` | 22/24 (91.7%) |
-| Direct planner (ground truth) | 24/24 |
+| P(delay \| rainy rush hour) | 0.739 |
+| P(delay \| east corridor, rush hour) | 0.823. Yes, the east corridor is risky |
+| P(congestion \| delay) | 0.809 |
+| P(congestion \| delay, sensor outage) | **0.530** (explaining away) |
 
-Every argument the model produces is validated before a tool runs. In a fault-injection test, **37 of
-236** argument sets became silently wrong plans without validation; with validation, none did.
+Our rejection sampling matches exact inference within 0.004 at 100k samples. Risk-aware costs
+c·(1 + λ·P(delay)) make the planner route around congested corridors:
 
-![Fault injection](results/figures/D_fault_injection.png)
+<p float="left">
+  <img src="results_project/figures/T3a_bn_graph.png" width="49%" />
+  <img src="results_project/figures/T3f_risk_route.png" width="49%" />
+</p>
 
-### Part E: User interface
+### Task 4: Integrated control tower and LLM dispatcher
 
-![UI](results/figures/E_ui_screenshot.png)
+* **C0**: the OEL planner only. Cost-optimal tours that ignore time windows.
+* **C1**: C0 plus CSP scheduling and rescheduling at disruptions.
+* **C2**: C1 plus risk-aware costs.
 
-## Live change in the viva (rerun in under 5 min)
+| 30 days with disruptions | On-time % | Route cost | Interceptions |
+|---|---|---|---|
+| C0 | 16.0 ± 2.1 | 5,906 ± 336 | 4.70 ± 0.78 |
+| C1 | 79.4 ± 3.2 | 7,213 ± 444 | 4.00 ± 0.91 |
+| C2 | 79.7 ± 2.5 | 7,262 ± 505 | 4.07 ± 0.85 |
+
+On normal days C1 and C2 reach **98.6%** on time. C2 changes individual routes but does not differ
+significantly from C1 at fleet level; the report discusses why.
+
+| LLM dispatcher (10 plain-language requests) | Success | Wrong tool |
+|---|---|---|
+| `qwen3.5:9b` | 10/10 | 0 |
+| `qwen3.5:4b` | 9/10 | 1 |
+
+The dispatcher has four tools: `plan_route`, `simulate`, `reschedule` and `query_risk`. Every argument
+is validated before a tool runs. Without validation, 5 of 9 injected faults give **silently wrong
+answers**; with it, all 9 are rejected with a reason.
+
+<p float="left">
+  <img src="results_project/figures/T4a_configs.png" width="49%" />
+  <img src="results_project/figures/T4d_demo_timeline.png" width="49%" />
+</p>
+
+---
+
+## Live parameter changes (viva)
 
 ```powershell
-python run_all.py --quick --slip 0.5
-python run_all.py --quick --stop 3=10,12          # move stop 3
-python run_all.py --quick --start 20,1            # move the depot
-python run_all.py --quick --no-twist one_way_streets
-python run_all.py --quick --depth 5 --capacity 2 --tunnel-cost 8
-python run_all.py --rerun-llm                     # query the local model again (Part D)
+python run_all.py --quick --fleet 3
+python run_all.py --quick --capacity 4 --bays 1
+python run_all.py --quick --lambda 1.0 --parcels 45
+python run_all.py --quick --slip 0.3 --depth 4
+python run_all.py --quick --event 4:road_closure:1 --event 7:rush_parcel:5
+python run_all.py --quick --event none      # a day without disruptions
+python run_all.py --rerun-llm               # query the local models again
 ```
 
-The same parameters are sliders in the UI sidebar.
+The same parameters are controls in the dashboard sidebar.
 
-## Layout
+## Repository layout
 
 | Path | What |
 |---|---|
-| `oel_instance.py` | the instructor's instance generator |
-| `config.py` | members, `stamp()`, all parameters, CLI overrides |
-| `src/world.py`, `src/peas.py` | **Part A**: NumPy grid, cost map, twists, slip simulator, PEAS |
-| `src/problem.py`, `src/search.py`, `src/heuristics.py` | **Part B**: search problem, BFS/UCS/DLS/IDS/Greedy/A* from scratch, h_TDM |
-| `src/game.py`, `src/simulate.py` | **Part C**: Minimax, Alpha-Beta, evaluation function, simulation against the chaser |
-| `src/dispatcher.py`, `src/llm_agent.py` | **Part D**: tools, validation layer, ReAct loop on Ollama |
-| `app.py` | **Part E**: Streamlit UI |
-| `experiments/` | one experiment module per part |
-| `results/` | tables, figures, cached LLM runs |
-| `PLAN.md`, `THIRD_TWIST_PROPOSAL.md` | the plan and the third-twist proposal |
+| `new_instance.py` | the instructor's instance generator, with `--project` |
+| `tower/core.py` | **core API**: `plan(start, goals)` and `cost(a, b)`, built on the OEL world, A* and h_TDM |
+| `tower/rival.py` | Task 1: game, Minimax, Alpha-Beta, evaluation function, games with slips and replanning |
+| `tower/csp.py` | Task 2: CSP model, backtracking (MRV, FC, LCV), min-conflicts, verifier |
+| `tower/risk.py` | Task 3: traffic simulator, Bayesian network, exact inference, rejection sampling, risk map |
+| `tower/daysim.py` | Task 4: daily simulation loop, disruptions, configurations C0/C1/C2 |
+| `tower/dispatcher.py`, `tower/llm.py` | Task 4: tools, validation layer, ReAct loop on Ollama |
+| `tower/pconfig.py`, `tower/parcels.py`, `tower/system.py` | parameters and CLI flags, parcels, the `ControlTower` |
+| `experiments_project/` | one experiment module per task |
+| `dashboard.py` | Streamlit dashboard: map, routes, schedule, risk, rival, daily simulation, dispatcher |
+| `run_all.py`, `run_project.py`, `run_oel.py` | entry points |
+| `src/`, `experiments/`, `app.py`, `oel_instance.py`, `config.py` | the OEL (reused as the core) |
+| `PROJECT_PLAN.md`, `PLAN.md` | plans for the project and the OEL |
+
+## Academic integrity
+
+Every search algorithm, Minimax, Alpha-Beta, backtracking, forward checking, min-conflicts and
+rejection sampling is our own code. pgmpy is used only to hold the Bayesian network and for exact
+inference. We use no networkx path functions, simpleai, AIMA code, python-constraint or OR-Tools.
 
 ## License
 

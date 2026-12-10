@@ -1,0 +1,5 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Task 3: P(DriverFatigue | RushHour) estimated by counting (105000 records, Laplace +1)
+RushHour,P(no),P(yes),count
+no,0.8612431849879548,0.13875681501204515,63094
+yes,0.7124415386083802,0.2875584613916197,41906

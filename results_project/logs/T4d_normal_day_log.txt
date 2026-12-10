@@ -1,0 +1,51 @@
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+====================================================================================================
+normal_day: day 0, config C2, weather clear
+on-time 32/35 (91.4%), late 3, undelivered 0, route cost 11697, interceptions 10, reschedules 4
+
+[slot 0 | t=0] CSP schedule (initial): 18 trips, 35 parcels, solved=True
+[slot 0 | t=0] V0 departs with [34, 20, 26] (trip cost 425)
+[slot 0 | t=0] V1 departs with [4] (trip cost 458)
+[slot 1 | t=500] vans [0] still out at slot start -> reschedule
+[slot 1 | t=500] CSP schedule (late_van): 15 trips, 31 parcels, solved=True
+[slot 1 | t=500] V2 departs with [7, 1, 11] (trip cost 494)
+[slot 1 | t=500] V1 INTERCEPTED by chaser 0 at (17, 14)
+[slot 1 | t=898] V2 INTERCEPTED by chaser 0 at (7, 10)
+[slot 2 | t=1000] V0 departs with [21, 10, 2, 32] (trip cost 931)
+[slot 2 | t=1000] V1 departs with [18] (trip cost 421)
+[slot 2 | t=1076] V2 INTERCEPTED by chaser 0 at (8, 15)
+[slot 2 | t=1252] V0 INTERCEPTED by chaser 0 at (9, 12)
+[slot 3 | t=1500] V3 departs with [19] (trip cost 410)
+[slot 3 | t=1500] V1 charges in a bay during slot 3
+[slot 3 | t=1687] V3 INTERCEPTED by chaser 0 at (36, 33)
+[slot 3 | t=1830] V0 INTERCEPTED by chaser 0 at (17, 20)
+[slot 4 | t=2000] vans [0] still out at slot start -> reschedule
+[slot 4 | t=2000] CSP schedule (late_van): 10 trips, 22 parcels, solved=True
+[slot 4 | t=2000] V1 departs with [30, 31, 9] (trip cost 535)
+[slot 4 | t=2078] V0 charges in a bay during slot 4
+[slot 5 | t=2500] V0 departs with [22] (trip cost 345)
+[slot 5 | t=2500] V2 departs with [3, 6, 12, 15] (trip cost 617)
+[slot 5 | t=2711] V0 INTERCEPTED by chaser 0 at (5, 1)
+[slot 6 | t=3000] vans [0] still out at slot start -> reschedule
+[slot 6 | t=3000] CSP schedule (late_van): 7 trips, 14 parcels, solved=True
+[slot 6 | t=3000] V1 departs with [14, 25] (trip cost 393)
+[slot 6 | t=3125] V2 INTERCEPTED by chaser 0 at (20, 27)
+[slot 6 | t=3315] V2 battery empty - towed
+[slot 6 | t=3420] V1 charges in a bay during slot 6
+[slot 7 | t=3500] V0 departs with [8, 5, 33] (trip cost 601)
+[slot 7 | t=3500] V3 departs with [28] (trip cost 603)
+[slot 7 | t=3500] V1 departs with [29] (trip cost 737)
+[slot 7 | t=3647] V1 INTERCEPTED by chaser 0 at (9, 12)
+[slot 7 | t=3668] V2 charges in a bay during slot 7
+[slot 8 | t=4000] vans [3, 0, 1] still out at slot start -> reschedule
+[slot 8 | t=4000] CSP schedule (late_van): 3 trips, 7 parcels, solved=True
+[slot 8 | t=4000] V2 departs with [24, 13, 27] (trip cost 860)
+[slot 8 | t=4041] V0 charges in a bay during slot 8
+[slot 8 | t=4057] V3 charges in a bay during slot 8
+[slot 9 | t=4500] V3 departs with [23] (trip cost 310)
+[slot 9 | t=4500] V0 departs with [16, 17, 35] (trip cost 458)
+[slot 9 | t=5215] V1 battery empty - towed
+[slot 9 | t=5387] V2 INTERCEPTED by chaser 0 at (12, 36)
+[slot 9 | t=5763] V2 battery empty - towed
+====================================================================================================
+Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)

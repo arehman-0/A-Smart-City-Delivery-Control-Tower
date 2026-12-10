@@ -1,0 +1,4 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Task 3: P(Weather | -) estimated by counting (105000 records, Laplace +1)
+P(clear),P(rain),P(storm),count
+0.558326904945573,0.29333447615782404,0.14833861889660296,105000

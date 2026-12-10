@@ -1,0 +1,4 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Task 3: simulator runs used to learn the network (>= 2,000 days)
+simulated days,delivery legs (records),delay rate,congestion rate,outage rate,fatigue rate,nodes,edges
+3000,105000,0.4213904761904762,0.34086666666666665,0.09598095238095238,0.19813333333333333,7,8

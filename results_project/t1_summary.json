@@ -1,0 +1,116 @@
+{
+  "stamp": "Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)",
+  "tuned_weights": {
+    "progress": 1.0,
+    "safety": 2.0,
+    "battery": 0.5,
+    "delivered": 8.0,
+    "mobility": 0.5,
+    "tunnel": 0.5,
+    "danger": 12.0
+  },
+  "games": [
+    {
+      "agent": "Planner only (ignores the rival)",
+      "games": 100,
+      "win": "63.0% [53.2, 71.8]",
+      "draw": "0.0% [0.0, 3.7]",
+      "loss": "37.0% [28.2, 46.8]",
+      "parcels delivered": "86.0 \u00b1 5.7 %",
+      "replans / game": "14.8 \u00b1 1.5",
+      "game nodes / game": "0"
+    },
+    {
+      "agent": "Alpha-Beta, default weights",
+      "games": 100,
+      "win": "63.0% [53.2, 71.8]",
+      "draw": "10.0% [5.5, 17.4]",
+      "loss": "27.0% [19.3, 36.4]",
+      "parcels delivered": "78.6 \u00b1 7.1 %",
+      "replans / game": "48.2 \u00b1 15.9",
+      "game nodes / game": "3702"
+    },
+    {
+      "agent": "Alpha-Beta, tuned weights (ours)",
+      "games": 100,
+      "win": "63.0% [53.2, 71.8]",
+      "draw": "10.0% [5.5, 17.4]",
+      "loss": "27.0% [19.3, 36.4]",
+      "parcels delivered": "78.4 \u00b1 7.1 %",
+      "replans / game": "48.1 \u00b1 15.8",
+      "game nodes / game": "3606"
+    },
+    {
+      "agent": "Minimax, tuned weights",
+      "games": 50,
+      "win": "62.0% [48.2, 74.1]",
+      "draw": "12.0% [5.6, 23.8]",
+      "loss": "26.0% [15.9, 39.6]",
+      "parcels delivered": "79.9 \u00b1 9.3 %",
+      "replans / game": "53.8 \u00b1 24.2",
+      "game nodes / game": "14065"
+    }
+  ],
+  "nodes": [
+    {
+      "depth": 1,
+      "minimax_nodes": 4.35,
+      "ab_noorder_nodes": 4.35,
+      "ab_ordered_nodes": 4.35,
+      "saving_%": 0.0,
+      "minimax_ms": 0.024872500216588378,
+      "ab_ms": 0.024407502496615052,
+      "same_value": "40/40"
+    },
+    {
+      "depth": 2,
+      "minimax_nodes": 20.6,
+      "ab_noorder_nodes": 16.4,
+      "ab_ordered_nodes": 12.975,
+      "saving_%": 37.01456310679612,
+      "minimax_ms": 0.08657749422127381,
+      "ab_ms": 0.05905750149395317,
+      "same_value": "40/40"
+    },
+    {
+      "depth": 3,
+      "minimax_nodes": 88.2,
+      "ab_noorder_nodes": 53.325,
+      "ab_ordered_nodes": 38.45,
+      "saving_%": 56.40589569160998,
+      "minimax_ms": 0.3491700059385039,
+      "ab_ms": 0.17861500818980858,
+      "same_value": "40/40"
+    },
+    {
+      "depth": 4,
+      "minimax_nodes": 368.55,
+      "ab_noorder_nodes": 157.875,
+      "ab_ordered_nodes": 90.225,
+      "saving_%": 75.51892551892551,
+      "minimax_ms": 1.3408875005552545,
+      "ab_ms": 0.372582497948315,
+      "same_value": "40/40"
+    },
+    {
+      "depth": 5,
+      "minimax_nodes": 1547.4,
+      "ab_noorder_nodes": 484.275,
+      "ab_ordered_nodes": 234.875,
+      "saving_%": 84.82131317047951,
+      "minimax_ms": 5.69891250343062,
+      "ab_ms": 1.0284975011018105,
+      "same_value": "40/40"
+    },
+    {
+      "depth": 6,
+      "minimax_nodes": 6443.7,
+      "ab_noorder_nodes": 1436.525,
+      "ab_ordered_nodes": 517.9,
+      "saving_%": 91.96269224203486,
+      "minimax_ms": 51.61029000155395,
+      "ab_ms": 5.45675000466872,
+      "same_value": "40/40"
+    }
+  ]
+}

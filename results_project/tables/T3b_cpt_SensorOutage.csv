@@ -1,0 +1,6 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Task 3: P(SensorOutage | Weather) estimated by counting (105000 records, Laplace +1)
+Weather,P(no),P(yes),count
+clear,0.9599160796220172,0.04008392037798284,58625
+rain,0.9016622297253425,0.0983377702746575,30800
+storm,0.6981447005199974,0.30185529948000256,15575

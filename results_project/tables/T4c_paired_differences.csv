@@ -1,0 +1,27 @@
+# Abdul Rehman (00000458128) | Mushaf Ali Measum (00000457172) | Sibas Ayyub Khan (00000462562)
+# Task 4: paired differences between configurations (same days, same weather, same parcels)
+scenario,difference,metric,mean,95% CI,significant
+disruptions,C1 - C0,on_time_rate (%),63.42857142857142,3.570445580434498,yes
+disruptions,C1 - C0,route_cost,1306.9466666666738,274.65424709404516,yes
+disruptions,C1 - C0,interceptions,-0.7,1.0055463374548745,no
+disruptions,C1 - C0,late,5.233333333333333,0.9286526894390582,yes
+disruptions,C2 - C1,on_time_rate (%),0.28571428571428725,2.229988971556736,no
+disruptions,C2 - C1,route_cost,49.32999999999499,233.95140241610332,no
+disruptions,C2 - C1,interceptions,0.06666666666666667,1.073908802396411,no
+disruptions,C2 - C1,late,0.06666666666666667,0.7717198610830607,no
+disruptions,C2 - C0,on_time_rate (%),63.7142857142857,3.0838348701488427,yes
+disruptions,C2 - C0,route_cost,1356.2766666666687,318.85705218159717,yes
+disruptions,C2 - C0,interceptions,-0.6333333333333333,1.0896866296633878,no
+disruptions,C2 - C0,late,5.3,0.8995483476228096,yes
+normal,C1 - C0,on_time_rate (%),82.19047619047619,2.3388041954223144,yes
+normal,C1 - C0,route_cost,2843.763333333343,295.29610713876326,yes
+normal,C1 - C0,interceptions,1.5333333333333334,1.0907891424707754,yes
+normal,C1 - C0,late,-0.4,0.5768136104086662,no
+normal,C2 - C1,on_time_rate (%),-3.552713678800501e-16,1.4008750807324526,no
+normal,C2 - C1,route_cost,181.9516666666588,223.39970523209473,no
+normal,C2 - C1,interceptions,-0.23333333333333334,1.116707755860305,no
+normal,C2 - C1,late,-0.06666666666666667,0.46960319361541814,no
+normal,C2 - C0,on_time_rate (%),82.19047619047619,2.3219618913436832,yes
+normal,C2 - C0,route_cost,3025.7150000000015,380.1231193276104,yes
+normal,C2 - C0,interceptions,1.3,1.029176120043811,yes
+normal,C2 - C0,late,-0.4666666666666667,0.5164145687152323,no
