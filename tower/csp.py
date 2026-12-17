@@ -252,7 +252,7 @@ class FleetCSP:
 
     # ================================================================== BACKTRACKING
     def backtracking(self, mrv=True, fc=True, lcv=True, max_assignments=200_000,
-                     time_limit=60.0, seed=0, early=True) -> CSPResult:
+                     time_limit=60.0, seed=0, early=True, events=None) -> CSPResult:
         name = "Backtracking" + ("+MRV" if mrv else "") + ("+FC" if fc else "") + ("+LCV" if lcv else "")
         res = CSPResult(name, False)
         t0 = time.perf_counter()
@@ -347,6 +347,8 @@ class FleetCSP:
                 res.status = "limit"
                 return False
             pid = select()
+            if events is not None:              # search trace (used only by the animation)
+                events.append(("select", pid, len(dom[pid]), len(unassigned)))
             take(pid)
             for val in order_values(pid):
                 if not st.consistent(pid, val):
@@ -354,9 +356,13 @@ class FleetCSP:
                 res.assignments_tried += 1
                 st.add(pid, val)
                 assignment[pid] = val
+                if events is not None:
+                    events.append(("assign", pid, val))
                 if fc:
                     removed, ok = forward_check(pid, val)
                     res.pruned += len(removed)
+                    if events is not None:
+                        events.append(("prune", pid, len(removed), ok))
                     if ok and st.bays_ok_global() and bt():
                         return True
                     undo(removed)
@@ -365,10 +371,14 @@ class FleetCSP:
                         return True
                 st.remove(pid, val)
                 del assignment[pid]
+                if events is not None:
+                    events.append(("unassign", pid, val))
                 if res.status == "limit":
                     break
             give_back(pid)
             res.backtracks += 1
+            if events is not None:
+                events.append(("backtrack", pid))
             return False
 
         import sys

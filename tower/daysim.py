@@ -58,6 +58,7 @@ class DayResult:
     deliveries: list = field(default_factory=list)
     frames: list = field(default_factory=list)
     schedule: list = field(default_factory=list)
+    timeline: list = field(default_factory=list)      # (time, message) for the animation
 
     @property
     def on_time_rate(self):
@@ -152,6 +153,7 @@ class DaySim:
 
     def _log(self, T, msg):
         self.res.log.append(f"[slot {self.slot_of(T)} | t={T:.0f}] {msg}")
+        self.res.timeline.append((float(T), msg))
 
     # ------------------------------------------------------------------ scheduling
     def schedule(self, start_slot, T, reason="initial", avoid_slot=None):
@@ -573,7 +575,11 @@ class DaySim:
             if self.record and T >= next_frame:
                 self.res.frames.append({"t": T, "vans": [v.cell for v in self.vans],
                                         "chasers": list(self.chasers),
-                                        "loads": [list(v.load) for v in self.vans]})
+                                        "loads": [list(v.load) for v in self.vans],
+                                        "routes": [v.cells for v in self.vans],
+                                        "charging": [T < v.charging_until for v in self.vans],
+                                        "broken": [v.broken for v in self.vans],
+                                        "battery": [v.battery for v in self.vans]})
                 next_frame += frame_every
             T += dt
             if T >= H * L and not any(v.route for v in self.vans) and \

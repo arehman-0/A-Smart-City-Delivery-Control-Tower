@@ -417,6 +417,7 @@ class TripGame:
                 cells, acts = route
                 k = 0
                 dirty = False
+            nodes = 0
             engaged = self.policy != "planner" and manhattan(cell, chaser) <= self.engage \
                 and cell != w.depot
             if engaged:
@@ -458,7 +459,10 @@ class TripGame:
             if self.record:
                 res.trace.append({"van": cell, "chaser": chaser, "battery": bat,
                                   "slipped": slipped, "engaged": engaged,
-                                  "delivered": res.delivered})
+                                  "delivered": res.delivered, "nodes": nodes, "act": act,
+                                  "center": self.game.center if engaged else None,
+                                  "replan": dirty, "remaining": list(remaining),
+                                  "plan": cells[k:] if not dirty else []})
             if cell == chaser:
                 res.outcome, res.reason = "loss", "intercepted"
                 break
