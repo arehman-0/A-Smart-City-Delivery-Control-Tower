@@ -50,7 +50,7 @@ def _reconstruct(parent, goal):
 
 
 # --------------------------------------------------------------------------- BFS
-def bfs(problem, max_nodes=None) -> SearchResult:
+def bfs(problem, max_nodes=None, trace=None) -> SearchResult:
     """Breadth-first graph search, early goal test. Optimal in #actions, not in cost."""
     t0 = time.perf_counter()
     start = problem.initial
@@ -64,6 +64,8 @@ def bfs(problem, max_nodes=None) -> SearchResult:
     while q:
         s = q.popleft()
         res.expanded += 1
+        if trace is not None:          # expansion order (used only by the animation)
+            trace.append(s)
         for a, t, c in problem.successors(s):
             res.generated += 1
             if t in parent:
@@ -86,7 +88,7 @@ def bfs(problem, max_nodes=None) -> SearchResult:
 
 
 # --------------------------------------------------------------------------- UCS
-def ucs(problem, max_nodes=None) -> SearchResult:
+def ucs(problem, max_nodes=None, trace=None) -> SearchResult:
     """Uniform-cost search (Dijkstra on the state space). Optimal in cost."""
     t0 = time.perf_counter()
     start = problem.initial
@@ -107,6 +109,8 @@ def ucs(problem, max_nodes=None) -> SearchResult:
             break
         closed.add(s)
         res.expanded += 1
+        if trace is not None:          # expansion order (used only by the animation)
+            trace.append(s)
         for a, t, c in problem.successors(s):
             res.generated += 1
             ng = gs + c
@@ -171,7 +175,7 @@ def greedy(problem, h, max_nodes=None) -> SearchResult:
 
 # --------------------------------------------------------------------------- A*
 def astar(problem, h, weight: float = 1.0, max_nodes=None, check_consistency=False,
-          name=None) -> SearchResult:
+          name=None, trace=None) -> SearchResult:
     """A* graph search with f = g + weight*h.
 
     * weight = 1: optimal when h is admissible (states are re-opened if a cheaper path is
@@ -201,6 +205,8 @@ def astar(problem, h, weight: float = 1.0, max_nodes=None, check_consistency=Fal
             break
         closed.add(s)
         res.expanded += 1
+        if trace is not None:          # expansion order (used only by the animation)
+            trace.append(s)
         hs = hcache[s]
         for a, t, c in problem.successors(s):
             res.generated += 1

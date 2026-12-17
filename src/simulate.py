@@ -153,6 +153,7 @@ class Simulator:
         best_d, stall = {}, 0
         for step in range(max_steps):
             # ---------------- our decision
+            nodes = 0
             engaged = self.policy != "planner" and manhattan(cell, rival) <= self.engage \
                 and cell != w.depot
             if dirty or k >= len(actions):
@@ -212,7 +213,9 @@ class Simulator:
             mask, load = self._arrive(w.idx(cell), mask, load)
             if self.record:
                 res.trace.append({"agent": cell, "rival": rival, "mask": mask, "load": load,
-                                  "slipped": slipped, "engaged": engaged, "cost": res.cost})
+                                  "slipped": slipped, "engaged": engaged, "cost": res.cost,
+                                  "nodes": nodes, "action": act, "replan": dirty,
+                                  "plan": [w.cell(st[0]) for st in states[k:]]})
             if cell == rival:
                 res.outcome = "loss"
                 res.capture_after_slip = step - recent_slip <= 2
