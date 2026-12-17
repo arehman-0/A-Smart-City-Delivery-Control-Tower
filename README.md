@@ -6,13 +6,41 @@
 A delivery van plans its tour through a grid city with search, dodges a rival with adversarial
 search, and takes orders from a local LLM dispatcher.
 
-> The **semester project** (Smart City Delivery Control Tower) is on the **`Project`** branch. It reuses
-> this OEL code as its core.
+> Branches: `main` = the OEL, `OEL-Animation` = the OEL + a live animation (this branch),
+> `Project` = the semester project (it reuses this OEL code as its core), `Project-Animation` = the
+> project + its live animation.
 
 Instance `d30f67fa`: 38×38 grid · 6 stops · **chaser** rival (depth 3) · slip 0.16 · assigned twists
 **teleport tunnels** and **one-way streets** · our third twist: **van capacity (C = 3)**.
 
 ![Instance map](results/figures/A_instance_map.png)
+
+## Live animation (this branch)
+
+The `OEL-Animation` branch adds a **live, game-like pygame window** that runs the real OEL code and
+animates it.
+
+```powershell
+pip install -r requirements.txt          # includes pygame-ce
+python animate.py                        # open the animation window
+python animate.py --scene search         # start on one scene: tour | search | tree
+python animate.py --gif                  # re-render the GIFs below (headless)
+```
+
+| Scene | What you see |
+|---|---|
+| **1 Delivery tour vs chaser** | The van does its full 6-stop tour (reloads at the depot, C = 3) through tunnels and one-way streets. It follows its A* route, slips and replans, and switches to Alpha-Beta inside a 9×9 window when the chaser comes close |
+| **2 Search algorithms exploring** | BFS, UCS and A* (h_TDM) expand nodes side by side **at the same speed**. A* finishes long before the others. `F` switches to the full 6-stop tour |
+| **3 Minimax vs Alpha-Beta tree** | The same position is searched twice. Minimax visits every node; Alpha-Beta crosses out the pruned branches and reaches the same root value |
+
+<p float="left">
+  <img src="results/animations/oel_tour.gif" width="49%" />
+  <img src="results/animations/oel_search.gif" width="49%" />
+</p>
+<img src="results/animations/oel_tree.gif" width="70%" />
+
+**Controls:** `SPACE` play/pause · `←/→` step · `↑/↓` speed · `R` new episode · `1-3` switch scene ·
+`G` record a GIF · `P` screenshot · `H` help (scene-specific keys are listed there) · `ESC` quit.
 
 ## Quick start
 
@@ -121,6 +149,7 @@ The same parameters are sliders in the UI sidebar.
 | `src/game.py`, `src/simulate.py` | **Part C**: Minimax, Alpha-Beta, evaluation function, simulation against the chaser |
 | `src/dispatcher.py`, `src/llm_agent.py` | **Part D**: tools, validation layer, ReAct loop on Ollama |
 | `app.py` | **Part E**: Streamlit UI |
+| `animate.py`, `animation/` | live pygame animation: engine and the three scenes |
 | `experiments/` | one experiment module per part |
 | `results/` | tables, figures, cached LLM runs |
 | `PLAN.md`, `THIRD_TWIST_PROPOSAL.md` | the plan and the third-twist proposal |
