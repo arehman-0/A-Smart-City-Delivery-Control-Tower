@@ -9,5 +9,7 @@ matplotlib>=3.8
 streamlit>=1.35
 python-docx>=1.1
 tabulate>=0.9
+# live animation window (pygame-ce works on Python 3.14; import name is pygame)
+pygame-ce>=2.5
 # optional: renders report pages to PNG for checking
 pymupdf>=1.24
