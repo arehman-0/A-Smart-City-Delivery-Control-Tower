@@ -17,12 +17,45 @@ The OEL route planner is the core of the system, and every new part calls it thr
 | 3. Delivery risk | Bayesian network with tables counted from 3,000 simulated days; pgmpy exact inference; our rejection sampling | Shows **explaining away** (0.81 → 0.53). Sampling error **0.004** at 100k samples |
 | 4. Control tower | Daily loop (CSP → routing → moves with slips and rivals → reschedule) and an LLM dispatcher with 4 validated tools | Scheduling raises on-time delivery from **16% to 79%** (disrupted days) and **99%** (normal days). The local `qwen3.5:9b` dispatcher gets **10/10** requests right |
 
+## Live animation (this branch)
+
+The `Project-Animation` branch adds a **live, game-like pygame window** that runs the real
+control-tower code and animates every task.
+
+```powershell
+pip install -r requirements.txt          # includes pygame-ce
+python animate.py                        # open the animation window
+python animate.py --scene schedule       # start on one scene: day | chase | schedule | risk
+python animate.py --gif                  # re-render the GIFs below (headless)
+```
+
+| Scene | What you see |
+|---|---|
+| **1 Fleet day (Task 4)** | A whole simulated day. Four vans drive their CSP trips with risk-aware routes. Parcels turn green (on time) or orange (late). Chasers hunt the vans, and the three disruptions hit live: a **swarm of 4 chasers**, a **depot outage** and a **van breakdown**, each followed by a reschedule. Also shows each van's status, battery, the timeline of its day and the control-tower log. `C` switches C2/C1/C0, `D` turns the disruptions on or off, `N` moves to the next day, `V` shows the delay map |
+| **2 Rival chase (Task 1)** | One trip against the chaser. The 7×7 game board is shown enlarged, with our **7 evaluation features × weights** as live bars, plus slips and replans |
+| **3 CSP schedule (Task 2)** | Backtracking builds the 107-parcel schedule live: each MRV pick, assignment, forward-checking prune and backtrack, on a vans × slots grid. `M` changes the solver and `I` the instance |
+| **4 Risk map (Task 3)** | P(delay) from the Bayesian network over a whole day in each weather, with the plain and risk-aware routes redrawing as the risk changes, and explaining away |
+
+<p float="left">
+  <img src="results_project/animations/project_day.gif" width="49%" />
+  <img src="results_project/animations/project_chase.gif" width="49%" />
+</p>
+<p float="left">
+  <img src="results_project/animations/project_schedule.gif" width="49%" />
+  <img src="results_project/animations/project_risk.gif" width="49%" />
+</p>
+
+**Controls:** `SPACE` play/pause · `←/→` step · `↑/↓` speed · `R` new episode · `1-4` switch scene ·
+`G` record a GIF · `P` screenshot · `H` help (scene-specific keys are listed there) · `ESC` quit.
+
 ## Branches
 
 | Branch | Contents |
 |---|---|
 | `main` | The OEL (Autonomous Delivery Agent) as submitted |
 | `Project` | The semester project **plus** the OEL. Both run from here |
+| `OEL-Animation` | `main` + a live pygame animation of the OEL |
+| `Project-Animation` | `Project` + a live pygame animation of the project (this branch) |
 
 On `Project`, nothing needs switching: `python run_all.py` runs the project and `python run_all.py --oel`
 runs the OEL.
@@ -208,6 +241,7 @@ The same parameters are controls in the dashboard sidebar.
 | `tower/dispatcher.py`, `tower/llm.py` | Task 4: tools, validation layer, ReAct loop on Ollama |
 | `tower/pconfig.py`, `tower/parcels.py`, `tower/system.py` | parameters and CLI flags, parcels, the `ControlTower` |
 | `experiments_project/` | one experiment module per task |
+| `animate.py`, `animation/` | live pygame animation: engine and the four scenes |
 | `dashboard.py` | Streamlit dashboard: map, routes, schedule, risk, rival, daily simulation, dispatcher |
 | `run_all.py`, `run_project.py`, `run_oel.py` | entry points |
 | `src/`, `experiments/`, `app.py`, `oel_instance.py`, `config.py` | the OEL (reused as the core) |
